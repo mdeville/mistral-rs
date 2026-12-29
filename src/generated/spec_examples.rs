@@ -35,18 +35,59 @@ fn request_chat_completion_chat() {
 }
 
 #[test]
-fn response_audio_api_v1_transcriptions_post_userexample() {
+fn response_audio_api_v1_transcriptions_post_example() {
     check::<TranscriptionResponse>(
         r#"{
   "language": "en",
-  "model": "voxtral-mini-2507",
-  "segments": [],
-  "text": "This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms, in schools, at farms and on factory floors, at diners and on distant military outposts, All these conversations are what have kept me honest, kept me inspired, and kept me going. Every day, I learned from you. You made me a better President, and you made me a better man.\nOver the course of these eight years, I've seen the goodness, the resilience, and the hope of the American people. I've seen neighbors looking out for each other as we rescued our economy from the worst crisis of our lifetimes. I've hugged cancer survivors who finally know the security of affordable health care. I've seen communities like Joplin rebuild from disaster, and cities like Boston show the world that no terrorist will ever break the American spirit. I've seen the hopeful faces of young graduates and our newest military officers. I've mourned with grieving families searching for answers. And I found grace in a Charleston church. I've seen our scientists help a paralyzed man regain his sense of touch, and our wounded warriors walk again. I've seen our doctors and volunteers rebuild after earthquakes and stop pandemics in their tracks. I've learned from students who are building robots and curing diseases, and who will change the world in ways we can't even imagine. I've seen the youngest of children remind us of our obligations to care for our refugees, to work in peace, and above all, to look out for each other.\nThat's what's possible when we come together in the slow, hard, sometimes frustrating, but always vital work of self-government. But we can't take our democracy for granted. All of us, regardless of party, should throw ourselves into the work of citizenship. Not just when there is an election. Not just when our own narrow interest is at stake. But over the full span of a lifetime. If you're tired of arguing with strangers on the Internet, try to talk with one in real life. If something needs fixing, lace up your shoes and do some organizing. If you're disappointed by your elected officials, then grab a clipboard, get some signatures, and run for office yourself.\nOur success depends on our participation, regardless of which way the pendulum of power swings. It falls on each of us to be guardians of our democracy, to embrace the joyous task we've been given to continually try to improve this great nation of ours. Because for all our outward differences, we all share the same proud title – citizen.\nIt has been the honor of my life to serve you as President. Eight years later, I am even more optimistic about our country's promise. And I look forward to working along your side as a citizen for all my days that remain.\nThanks, everybody. God bless you. And God bless the United States of America.\n",
+  "model": "voxtral-mini-transcribe-3",
+  "segments": [
+    {
+      "end": 1.2,
+      "speaker_id": "speaker_1",
+      "start": 0.0,
+      "text": "Thank you for calling Mistral.",
+      "type": "transcription_segment"
+    },
+    {
+      "end": 5.2,
+      "speaker_id": "speaker_1",
+      "start": 1.6,
+      "text": " I understand you’re having difficulty logging into AI Studio.",
+      "type": "transcription_segment"
+    },
+    {
+      "end": 7.2,
+      "speaker_id": "speaker_1",
+      "start": 5.7,
+      "text": " Can I confirm your email address?",
+      "type": "transcription_segment"
+    },
+    {
+      "end": 11.9,
+      "speaker_id": "speaker_1",
+      "start": 7.6,
+      "text": " I have here elena.vance82 @yahoo.com.",
+      "type": "transcription_segment"
+    },
+    {
+      "end": 13.0,
+      "speaker_id": "speaker_1",
+      "start": 12.3,
+      "text": " Is that correct?",
+      "type": "transcription_segment"
+    }
+  ],
+  "text": "Thank you for calling Mistral. I understand you’re having difficulty logging into AI Studio. Can I confirm your email address? I have here elena.vance82 @yahoo.com. Is that correct?",
   "usage": {
-    "completion_tokens": 635,
-    "prompt_audio_seconds": 203,
-    "prompt_tokens": 4,
-    "total_tokens": 3264
+    "completion_tokens": 90,
+    "prompt_audio_seconds": 13,
+    "prompt_tokens": 13,
+    "prompt_tokens_details": {
+      "audio_tokens": 375,
+      "cached_tokens": 8
+    },
+    "service_tier": "standard",
+    "total_tokens": 478
   }
 }"#,
     );

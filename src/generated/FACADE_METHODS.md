@@ -298,6 +298,12 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().observability().datasets().records().get` | `GET /v1/observability/dataset-records/{dataset_record_id}` | `get_dataset_record` |
 | `client.beta().observability().datasets().records().update_payload` | `PUT /v1/observability/dataset-records/{dataset_record_id}/payload` | `update_dataset_record_payload` |
 | `client.beta().observability().datasets().records().update_properties` | `PUT /v1/observability/dataset-records/{dataset_record_id}/properties` | `update_dataset_record_properties` |
+| `client.beta().observability().destinations().create` | `POST /v1/observability/destinations` | `create_destination` |
+| `client.beta().observability().destinations().create_builder` | `POST /v1/observability/destinations` | `create_destination` |
+| `client.beta().observability().destinations().delete` | `DELETE /v1/observability/destinations/{destination_id}` | `delete_destination` |
+| `client.beta().observability().destinations().get` | `GET /v1/observability/destinations/{destination_id}` | `get_destination` |
+| `client.beta().observability().destinations().list` | `GET /v1/observability/destinations` | `list_destinations` |
+| `client.beta().observability().destinations().update` | `PUT /v1/observability/destinations/{destination_id}` | `update_destination` |
 | `client.beta().observability().evaluations().create_pipeline` | `POST /v1/observability/pipelines` | `create_pipeline` |
 | `client.beta().observability().evaluations().delete_pipeline` | `DELETE /v1/observability/pipelines/{pipeline_id}` | `delete_pipeline` |
 | `client.beta().observability().evaluations().get_pipeline` | `GET /v1/observability/pipelines/{pipeline_id}` | `get_pipeline` |
