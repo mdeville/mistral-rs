@@ -224,6 +224,21 @@ actions:
   - target: "$.paths['/v1/observability/traces/{trace_id}/spans/{span_id}'].get"
     update:
       operationId: get_span_by_id
+  - target: "$.paths['/v1/observability/destinations'].get"
+    update:
+      operationId: list_destinations
+  - target: "$.paths['/v1/observability/destinations'].post"
+    update:
+      operationId: create_destination
+  - target: "$.paths['/v1/observability/destinations/{destination_id}'].get"
+    update:
+      operationId: get_destination
+  - target: "$.paths['/v1/observability/destinations/{destination_id}'].put"
+    update:
+      operationId: update_destination
+  - target: "$.paths['/v1/observability/destinations/{destination_id}'].delete"
+    update:
+      operationId: delete_destination
   - target: "$.paths['/v1/observability/projects'].get"
     update:
       operationId: get_projects

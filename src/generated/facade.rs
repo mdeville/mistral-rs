@@ -67,36 +67,36 @@ pub use crate::generated::client::{
     ConnectorUpdateCredentialsConsumerScope, ConnectorUpdateV1ApiError, CountInputTokensBuilder,
     CreateAgentApiError, CreateClientSessionApiError, CreateDatasetApiError,
     CreateDatasetRecordApiError, CreateDatasetRecordsApiError, CreateDeploymentApiError,
-    CreateDeploymentArchiveApiError, CreateIndexApiError, CreatePipelineApiError,
-    CreateResponseBuilder, CreateResponseSseBuilder, CreateScorerApiError,
-    CreateServiceAccountApiError, CreateSessionApiError, CreateSessionBuilder,
-    CreateTriggerApiError, CreateVoiceApiError, CreateVoiceBuilder, CreateWebhookApiError,
-    CreateWebhookBuilder2, DEFAULT_MAX_RESPONSE_BODY_BYTES, DeactivateTriggerApiError,
-    DeleteAgentApiError, DeleteDatasetApiError, DeleteDatasetRecordApiError,
-    DeleteDatasetRecordsApiError, DeleteDeploymentApiError, DeleteDocumentsApiError,
-    DeleteDocumentsByFilterApiError, DeleteIndexApiError, DeleteModelApiError,
-    DeletePipelineApiError, DeleteScorerApiError, DeleteServiceAccountApiError,
-    DeleteSessionApiError, DeleteTriggerApiError, DeleteVoiceApiError, DeleteWebhookApiError,
-    EditScorerApiError, EmbeddingsApiError, EmbeddingsBuilder, ExecuteWorkflowApiError,
-    ExecuteWorkflowBuilder, ExecuteWorkflowRegistrationApiError,
-    ExecuteWorkflowRegistrationBuilder, ExportDatasetToJsonlApiError,
-    FilesApiRoutesListFilesBuilder, FimCompletionApiError, FimCompletionBuilder,
-    FimCompletionSseBuilder, GenerateManagedIndexSummaryPostApiError,
+    CreateDeploymentArchiveApiError, CreateDestinationApiError, CreateDestinationBuilder,
+    CreateIndexApiError, CreatePipelineApiError, CreateResponseBuilder, CreateResponseSseBuilder,
+    CreateScorerApiError, CreateServiceAccountApiError, CreateSessionApiError,
+    CreateSessionBuilder, CreateTriggerApiError, CreateVoiceApiError, CreateVoiceBuilder,
+    CreateWebhookApiError, CreateWebhookBuilder2, DEFAULT_MAX_RESPONSE_BODY_BYTES,
+    DeactivateTriggerApiError, DeleteAgentApiError, DeleteDatasetApiError,
+    DeleteDatasetRecordApiError, DeleteDatasetRecordsApiError, DeleteDeploymentApiError,
+    DeleteDestinationApiError, DeleteDocumentsApiError, DeleteDocumentsByFilterApiError,
+    DeleteIndexApiError, DeleteModelApiError, DeletePipelineApiError, DeleteScorerApiError,
+    DeleteServiceAccountApiError, DeleteSessionApiError, DeleteTriggerApiError,
+    DeleteVoiceApiError, DeleteWebhookApiError, EditScorerApiError, EmbeddingsApiError,
+    EmbeddingsBuilder, ExecuteWorkflowApiError, ExecuteWorkflowBuilder,
+    ExecuteWorkflowRegistrationApiError, ExecuteWorkflowRegistrationBuilder,
+    ExportDatasetToJsonlApiError, FilesApiRoutesListFilesBuilder, FimCompletionApiError,
+    FimCompletionBuilder, FimCompletionSseBuilder, GenerateManagedIndexSummaryPostApiError,
     GenerateManagedIndexSummaryPostLanguage, GetAgentApiError, GetByAgentStatsApiError,
     GetByTimeStatsApiError, GetByUserStatsApiError, GetChunkIndexApiError, GetDatasetByIdApiError,
     GetDatasetImportTaskApiError, GetDatasetImportTasksApiError, GetDatasetRecordApiError,
     GetDatasetRecordsApiError, GetDatasetRecordsBuilder, GetDatasetsApiError,
     GetDeploymentApiError, GetDeploymentArchiveApiError, GetDeploymentLogsApiError,
-    GetDeploymentLogsBuilder, GetDeploymentLogsOrder, GetEvaluationRunRecordV2ApiError,
-    GetEvaluationRunV2ApiError, GetEvaluationV2ApiError, GetIndexApiError,
-    GetLogFieldOptionsApiError, GetLogFieldsApiError, GetManagedIndexSummaryApiError,
-    GetManagedIndexSummaryLanguage, GetOptimizationApiError, GetOrganizationStatsApiError,
-    GetPipelineApiError, GetPipelineResultFieldsApiError, GetProjectApiError,
-    GetProjectEvaluationsV2ApiError, GetProjectsApiError, GetRunApiError, GetRunHistoryApiError,
-    GetScheduleApiError, GetSchedulesApiError, GetSchedulesBuilder, GetScorerApiError,
-    GetScorerTemplateApiError, GetScorerVersionApiError, GetServiceAccountApiError,
-    GetSessionApiError, GetSingleEvaluationRunStatisticsV2ApiError, GetSpanByIdApiError,
-    GetSpanEvaluationFieldOptionsApiError, GetSpanEvaluationFieldsApiError,
+    GetDeploymentLogsBuilder, GetDeploymentLogsOrder, GetDestinationApiError,
+    GetEvaluationRunRecordV2ApiError, GetEvaluationRunV2ApiError, GetEvaluationV2ApiError,
+    GetIndexApiError, GetLogFieldOptionsApiError, GetLogFieldsApiError,
+    GetManagedIndexSummaryApiError, GetManagedIndexSummaryLanguage, GetOptimizationApiError,
+    GetOrganizationStatsApiError, GetPipelineApiError, GetPipelineResultFieldsApiError,
+    GetProjectApiError, GetProjectEvaluationsV2ApiError, GetProjectsApiError, GetRunApiError,
+    GetRunHistoryApiError, GetScheduleApiError, GetSchedulesApiError, GetSchedulesBuilder,
+    GetScorerApiError, GetScorerTemplateApiError, GetScorerVersionApiError,
+    GetServiceAccountApiError, GetSessionApiError, GetSingleEvaluationRunStatisticsV2ApiError,
+    GetSpanByIdApiError, GetSpanEvaluationFieldOptionsApiError, GetSpanEvaluationFieldsApiError,
     GetSpanFieldOptionsApiError, GetSpanFieldsApiError, GetStreamEventsApiError,
     GetStreamEventsBuilder, GetStreamEventsScope, GetStreamEventsSseBuilder, GetTraceByIdApiError,
     GetTraceFieldOptionsApiError, GetTraceFieldsApiError, GetTraceSpansApiError,
@@ -122,10 +122,10 @@ pub use crate::generated::client::{
     LibrariesShareCreateV1ApiError, LibrariesShareDeleteV1ApiError, LibrariesShareListV1ApiError,
     LibrariesUpdateV1ApiError, ListAgentSessionsApiError, ListAgentVersionsApiError,
     ListAgentsApiError, ListAssignableServiceAccountRolesApiError, ListDeploymentWorkersApiError,
-    ListDeploymentsApiError, ListDeploymentsBuilder, ListDeploymentsOrder, ListIndexesApiError,
-    ListIndexesBuilder, ListModelsApiError, ListOptimizationTrialsApiError,
-    ListOptimizationsApiError, ListOptimizationsBuilder, ListPipelinesApiError,
-    ListPipelinesBuilder, ListRunsApiError, ListRunsBuilder, ListRunsOrder,
+    ListDeploymentsApiError, ListDeploymentsBuilder, ListDeploymentsOrder,
+    ListDestinationsApiError, ListIndexesApiError, ListIndexesBuilder, ListModelsApiError,
+    ListOptimizationTrialsApiError, ListOptimizationsApiError, ListOptimizationsBuilder,
+    ListPipelinesApiError, ListPipelinesBuilder, ListRunsApiError, ListRunsBuilder, ListRunsOrder,
     ListScorerTemplatesApiError, ListScorersApiError, ListScorersBuilder,
     ListServiceAccountRolesApiError, ListServiceAccountsApiError, ListServiceAccountsBuilder,
     ListTriggerEventsApiError, ListTriggersApiError, ListVoicesApiError, ListVoicesType,
@@ -152,8 +152,8 @@ pub use crate::generated::client::{
     TerminateWorkflowExecutionApiError, TriggerScheduleApiError, UnarchiveWorkflowApiError,
     UnscheduleWorkflowApiError, UpdateAgentApiError, UpdateDatasetApiError,
     UpdateDatasetRecordPayloadApiError, UpdateDatasetRecordPropertiesApiError,
-    UpdateDeploymentApiError, UpdateDocumentApiError, UpdatePipelineApiError,
-    UpdatePipelineBuilder, UpdateRunInfoApiError, UpdateScheduleApiError,
+    UpdateDeploymentApiError, UpdateDestinationApiError, UpdateDocumentApiError,
+    UpdatePipelineApiError, UpdatePipelineBuilder, UpdateRunInfoApiError, UpdateScheduleApiError,
     UpdateServiceAccountApiError, UpdateSessionApiError, UpdateSessionBuilder, UpdateVoiceApiError,
     UpdateVoiceBuilder, UpdateWorkflowApiError, UpdateWorkflowBuilder,
     UpdateWorkflowExecutionApiError, UsersAdminUserGroupsGetGroupWorkspaceAssignmentsApiError,
@@ -938,7 +938,9 @@ pub struct AudioTranscriptionsApi<'a> {
 }
 
 impl<'a> AudioTranscriptionsApi<'a> {
-    /// Create Transcription
+    /// Create transcription
+    ///
+    /// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions`, operation `audio_api_v1_transcriptions_post`. Calls [`HttpClient::audio_api_v1_transcriptions_post`].
     pub async fn complete(
@@ -948,7 +950,9 @@ impl<'a> AudioTranscriptionsApi<'a> {
         self.client.audio_api_v1_transcriptions_post(request).await
     }
 
-    /// Create Transcription
+    /// Create transcription
+    ///
+    /// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions`, operation `audio_api_v1_transcriptions_post`. Calls [`HttpClient::audio_api_v1_transcriptions_post_builder`].
     pub fn complete_builder(self, model: String) -> AudioApiV1TranscriptionsPostBuilder<'a> {
@@ -956,6 +960,8 @@ impl<'a> AudioTranscriptionsApi<'a> {
     }
 
     /// Create Streaming Transcription (SSE)
+    ///
+    /// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions#stream`, operation `audio_api_v1_transcriptions_post_stream`. Calls [`HttpClient::audio_api_v1_transcriptions_post_stream`].
     pub async fn stream(
@@ -971,6 +977,8 @@ impl<'a> AudioTranscriptionsApi<'a> {
     }
 
     /// Create Streaming Transcription (SSE)
+    ///
+    /// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions#stream`, operation `audio_api_v1_transcriptions_post_stream`. Calls [`HttpClient::audio_api_v1_transcriptions_post_stream_builder`].
     pub fn stream_builder(self, model: String) -> AudioApiV1TranscriptionsPostStreamBuilder<'a> {
@@ -998,6 +1006,8 @@ impl<'a> AudioTranscriptionsApi<'a> {
 
     /// Create Streaming Transcription (SSE)
     ///
+    /// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
+    ///
     /// `POST /v1/audio/transcriptions#stream`, operation `audio_api_v1_transcriptions_post_stream`. Calls [`HttpClient::audio_api_v1_transcriptions_post_stream_sse`].
     pub async fn stream_sse(
         self,
@@ -1014,6 +1024,8 @@ impl<'a> AudioTranscriptionsApi<'a> {
     }
 
     /// Create Streaming Transcription (SSE)
+    ///
+    /// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions#stream`, operation `audio_api_v1_transcriptions_post_stream`. Calls [`HttpClient::audio_api_v1_transcriptions_post_stream_sse_builder`].
     pub fn stream_sse_builder(
@@ -1160,7 +1172,7 @@ impl<'a> AudioVoicesApi<'a> {
 
     /// Update voice metadata
     ///
-    /// Update voice metadata (name, gender, languages, age, tags, retention notice).
+    /// Update voice metadata (name, gender, languages, tags, description, retention notice).
     ///
     /// `PATCH /v1/audio/voices/{voice_id}`, operation `update_voice`. Calls [`HttpClient::update_voice`].
     pub async fn update(
@@ -1173,7 +1185,7 @@ impl<'a> AudioVoicesApi<'a> {
 
     /// Update voice metadata
     ///
-    /// Update voice metadata (name, gender, languages, age, tags, retention notice).
+    /// Update voice metadata (name, gender, languages, tags, description, retention notice).
     ///
     /// `PATCH /v1/audio/voices/{voice_id}`, operation `update_voice`. Calls [`HttpClient::update_voice_builder`].
     pub fn update_builder(self, voice_id: impl Into<String>) -> UpdateVoiceBuilder<'a> {
@@ -2341,12 +2353,12 @@ impl<'a> BetaAdminBillingApi<'a> {
 
     /// List Seat Budgets
     ///
-    /// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
-    /// cap and when it resets, largest use first.
+    /// List the organization's members who hold a seat, with each one's month on the API and Vibe budgets: what they
+    /// used, its cap and when it resets, largest use first.
     ///
-    /// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
-    /// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
-    /// enforces each seat's month, the list is empty and the amounts are null.
+    /// On a plan with seats (Team). Every member who holds a seat is listed, $0 used included; `unassigned_seats` counts
+    /// the seats no one holds. What users who no longer hold a seat used is in `removed_seats_used`. Before the plan
+    /// enforces each member's month, the list is empty and the amounts are null.
     ///
     /// `GET /v1/admin/budget/seats`, operation `admin_list_seat_budgets`. Calls [`HttpClient::admin_list_seat_budgets`].
     pub async fn list_seat_budgets(
@@ -3406,34 +3418,17 @@ impl<'a> BetaAdminUsersApi<'a> {
     ///
     /// List Organization members and pending invitations.
     ///
-    /// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-    /// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-    /// `include_inactive` on every request.
+    /// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+    /// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
     ///
-    /// **Guarantees with a cursor.**
-    /// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-    ///   unique and never change, so the order is the same on every request.
-    /// - Each membership and each pending invitation is returned at most once, even if members are
-    ///   added, removed or deactivated while you page.
-    /// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-    ///   is not returned.
-    /// - A member removed and added back during the walk gets a new membership, so it can appear again
-    ///   under the same `uuid`. Key your export on `uuid` and ignore repeats.
-    /// - A member or invitation created during the collection is returned if you reach the end of the
-    ///   list after it was created.
-    /// - `total` is not computed (`null`), so it cannot change between pages.
-    /// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-    ///   exhausted, later pages return it empty while the other continues.
-    /// - A page can contain fewer than `page_size` members without being the last one: only a `null`
-    ///   `next_cursor` marks the end.
+    /// - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+    ///   exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+    ///   the end.
+    /// - Each membership and each invitation is returned at most once. A member removed and added back
+    ///   during the walk can appear again under the same `uuid`.
+    /// - `total` is `null` when paginating with a cursor.
     ///
-    /// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-    /// returns `total`, but it will be removed in a future version. Page windows shift when the
-    /// organization changes between requests, so use the cursor to read a complete list. The
-    /// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-    /// the cursor at any point.
-    ///
-    /// An invalid `cursor` returns a 400.
+    /// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
     ///
     /// `GET /v1/admin/users`, operation `users_api_admin_users_get_users`. Calls [`HttpClient::users_api_admin_users_get_users`].
     pub async fn list(
@@ -3453,34 +3448,17 @@ impl<'a> BetaAdminUsersApi<'a> {
     ///
     /// List Organization members and pending invitations.
     ///
-    /// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-    /// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-    /// `include_inactive` on every request.
+    /// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+    /// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
     ///
-    /// **Guarantees with a cursor.**
-    /// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-    ///   unique and never change, so the order is the same on every request.
-    /// - Each membership and each pending invitation is returned at most once, even if members are
-    ///   added, removed or deactivated while you page.
-    /// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-    ///   is not returned.
-    /// - A member removed and added back during the walk gets a new membership, so it can appear again
-    ///   under the same `uuid`. Key your export on `uuid` and ignore repeats.
-    /// - A member or invitation created during the collection is returned if you reach the end of the
-    ///   list after it was created.
-    /// - `total` is not computed (`null`), so it cannot change between pages.
-    /// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-    ///   exhausted, later pages return it empty while the other continues.
-    /// - A page can contain fewer than `page_size` members without being the last one: only a `null`
-    ///   `next_cursor` marks the end.
+    /// - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+    ///   exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+    ///   the end.
+    /// - Each membership and each invitation is returned at most once. A member removed and added back
+    ///   during the walk can appear again under the same `uuid`.
+    /// - `total` is `null` when paginating with a cursor.
     ///
-    /// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-    /// returns `total`, but it will be removed in a future version. Page windows shift when the
-    /// organization changes between requests, so use the cursor to read a complete list. The
-    /// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-    /// the cursor at any point.
-    ///
-    /// An invalid `cursor` returns a 400.
+    /// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
     ///
     /// `GET /v1/admin/users`, operation `users_api_admin_users_get_users`. Calls [`HttpClient::users_api_admin_users_get_users_builder`].
     pub fn list_builder(self) -> UsersApiAdminUsersGetUsersBuilder<'a> {
@@ -4708,8 +4686,8 @@ impl<'a> BetaBillingApi<'a> {
     /// Return the API and Vibe budgets for the current billing period.
     ///
     /// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
-    /// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
-    /// seats. A user with no seat, or none to show yet, gets a 403.
+    /// with seats, once each member's month applies: each budget is their own month while they hold a seat, as on a plan
+    /// without seats. A user with no seat, or none to show yet, gets a 403.
     ///
     /// `GET /v1/billing/budget`, operation `billing_api_public_get_budget`. Calls [`HttpClient::billing_api_public_get_budget`].
     pub async fn get_budget(self) -> Result<GetBudgetResponse, ApiOpError<serde_json::Value>> {
@@ -6673,6 +6651,13 @@ impl<'a> BetaObservabilityApi<'a> {
         }
     }
 
+    /// Operations under `client.beta().observability().destinations()`.
+    pub fn destinations(self) -> BetaObservabilityDestinationsApi<'a> {
+        BetaObservabilityDestinationsApi {
+            client: self.client,
+        }
+    }
+
     /// Operations under `client.beta().observability().evaluations()`.
     pub fn evaluations(self) -> BetaObservabilityEvaluationsApi<'a> {
         BetaObservabilityEvaluationsApi {
@@ -6960,6 +6945,88 @@ impl<'a> BetaObservabilityDatasetsRecordsApi<'a> {
     ) -> Result<(), ApiOpError<UpdateDatasetRecordPropertiesApiError>> {
         self.client
             .update_dataset_record_properties(dataset_record_id, request)
+            .await
+    }
+}
+
+/// `client.beta().observability().destinations()`. (beta) Observability - Destinations API.
+#[derive(Clone, Copy)]
+pub struct BetaObservabilityDestinationsApi<'a> {
+    client: &'a HttpClient,
+}
+
+impl<'a> BetaObservabilityDestinationsApi<'a> {
+    /// Create a destination
+    ///
+    /// `POST /v1/observability/destinations`, operation `create_destination`. Calls [`HttpClient::create_destination`].
+    pub async fn create(
+        self,
+        request: CreateDestinationRequest,
+    ) -> Result<Destination, ApiOpError<CreateDestinationApiError>> {
+        self.client.create_destination(request).await
+    }
+
+    /// Create a destination
+    ///
+    /// `POST /v1/observability/destinations`, operation `create_destination`. Calls [`HttpClient::create_destination_builder`].
+    pub fn create_builder(
+        self,
+        endpoint: String,
+        name: String,
+        protocol: CreateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> CreateDestinationBuilder<'a> {
+        self.client
+            .create_destination_builder(endpoint, name, protocol, selectors, slug)
+    }
+
+    /// Delete a destination
+    ///
+    /// `DELETE /v1/observability/destinations/{destination_id}`, operation `delete_destination`. Calls [`HttpClient::delete_destination`].
+    pub async fn delete(
+        self,
+        destination_id: impl AsRef<str>,
+    ) -> Result<(), ApiOpError<DeleteDestinationApiError>> {
+        self.client.delete_destination(destination_id).await
+    }
+
+    /// Get a destination
+    ///
+    /// `GET /v1/observability/destinations/{destination_id}`, operation `get_destination`. Calls [`HttpClient::get_destination`].
+    pub async fn get(
+        self,
+        destination_id: impl AsRef<str>,
+    ) -> Result<Destination, ApiOpError<GetDestinationApiError>> {
+        self.client.get_destination(destination_id).await
+    }
+
+    /// List destinations
+    ///
+    /// List destinations, newest first. A user holding the organization-level destinations permission, signed in without an API key, gets the destinations of every workspace of the organization (scope 'organization'); everyone else gets those of the session's workspace (scope 'workspace'). Each destination carries its workspace_id. `q` searches destination names in both scopes.
+    ///
+    /// `GET /v1/observability/destinations`, operation `list_destinations`. Calls [`HttpClient::list_destinations`].
+    pub async fn list(
+        self,
+        page_size: Option<i64>,
+        page: Option<i64>,
+        q: Option<impl AsRef<str>>,
+    ) -> Result<DestinationsResponse, ApiOpError<ListDestinationsApiError>> {
+        self.client.list_destinations(page_size, page, q).await
+    }
+
+    /// Update a destination
+    ///
+    /// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+    ///
+    /// `PUT /v1/observability/destinations/{destination_id}`, operation `update_destination`. Calls [`HttpClient::update_destination`].
+    pub async fn update(
+        self,
+        destination_id: impl AsRef<str>,
+        request: UpdateDestinationRequest,
+    ) -> Result<Destination, ApiOpError<UpdateDestinationApiError>> {
+        self.client
+            .update_destination(destination_id, request)
             .await
     }
 }
@@ -8258,8 +8325,8 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Retrieve a service account.
     ///
-    /// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
-    /// Only the former returns the account's `role_ids`.
+    /// To see `role_ids`, you need `service_accounts.get_any` on the account's workspace or its parent organization.
+    /// Callers with limited read access receive `role_ids: null`.
     ///
     /// `GET /v1/service-accounts/{service_account_id}`, operation `get_service_account`. Calls [`HttpClient::get_service_account`].
     pub async fn get(
@@ -8773,8 +8840,8 @@ impl<'a> BetaTriggersApi<'a> {
     ///
     /// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
     ///
-    /// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
-    /// including one deactivated after repeated failures.
+    /// Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
+    /// A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
     ///
     /// `POST /v1/triggers/{trigger_id}/deactivate`, operation `deactivate_trigger`. Calls [`HttpClient::deactivate_trigger`].
     pub async fn deactivate(
@@ -9980,7 +10047,7 @@ pub struct RealtimeSessionsApi<'a> {
 impl<'a> RealtimeSessionsApi<'a> {
     /// Create Client Session
     ///
-    /// Create a client session. Requires the `create_client_session` permission.
+    /// Create a client session. Requires the `client_sessions.create` permission.
     ///
     /// `POST /v1/client/sessions`, operation `create_client_session`. Calls [`HttpClient::create_client_session`].
     pub async fn create_client(

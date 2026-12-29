@@ -1125,7 +1125,7 @@ pub enum AgentsApiV1ConversationsStartStreamApiError {
 ///Typed error responses for `agents_completion`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum AgentsCompletionApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `aggregate_span_evaluations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -1197,22 +1197,22 @@ pub enum CancelWorkflowExecutionApiError {
 ///Typed error responses for `chat_classifications`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum ChatClassificationsApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `chat_completion`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum ChatCompletionApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `chat_moderations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum ChatModerationsApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `classifications`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum ClassificationsApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `compute_filtered_run_statistics_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -1384,6 +1384,15 @@ pub enum CreateDeploymentApiError {
 pub enum CreateDeploymentArchiveApiError {
     Status422(HTTPValidationError),
 }
+///Typed error responses for `create_destination`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum CreateDestinationApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
 ///Typed error responses for `create_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum CreateIndexApiError {
@@ -1475,6 +1484,15 @@ pub enum DeleteDatasetRecordsApiError {
 pub enum DeleteDeploymentApiError {
     Status422(HTTPValidationError),
 }
+///Typed error responses for `delete_destination`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum DeleteDestinationApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
 ///Typed error responses for `delete_documents`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum DeleteDocumentsApiError {
@@ -1551,7 +1569,7 @@ pub enum EditScorerApiError {
 ///Typed error responses for `embeddings`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum EmbeddingsApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `execute_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -1575,7 +1593,7 @@ pub enum ExportDatasetToJsonlApiError {
 ///Typed error responses for `fim_completion`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum FimCompletionApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `generate_managed_index_summary_post`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -1675,6 +1693,15 @@ pub enum GetDeploymentArchiveApiError {
 #[derive(Debug, Clone)]
 pub enum GetDeploymentLogsApiError {
     Status422(HTTPValidationError),
+}
+///Typed error responses for `get_destination`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetDestinationApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
 }
 ///Typed error responses for `get_evaluation_run_record_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -2177,6 +2204,15 @@ pub enum ListDeploymentWorkersApiError {
 pub enum ListDeploymentsApiError {
     Status422(HTTPValidationError),
 }
+///Typed error responses for `list_destinations`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum ListDestinationsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
 ///Typed error responses for `list_indexes`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum ListIndexesApiError {
@@ -2265,7 +2301,7 @@ pub enum ListVoicesApiError {
 ///Typed error responses for `moderations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum ModerationsApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `navigate_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -2275,7 +2311,7 @@ pub enum NavigateIndexApiError {
 ///Typed error responses for `ocr`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum OcrApiError {
-    Status422(HTTPValidationError),
+    Status422(RequestValidationErrorResponse),
 }
 ///Typed error responses for `pause_schedule`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -2552,6 +2588,15 @@ pub enum UpdateDatasetRecordPropertiesApiError {
 #[derive(Debug, Clone)]
 pub enum UpdateDeploymentApiError {
     Status422(HTTPValidationError),
+}
+///Typed error responses for `update_destination`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum UpdateDestinationApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
 }
 ///Typed error responses for `update_document`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
@@ -6059,6 +6104,34 @@ impl<'a> AudioApiV1TranscriptionsPostBuilder<'a> {
         self.request.language = None;
         self
     }
+    #[doc = concat!("Set the optional request-body field `", "languages", "`.")]
+    #[must_use]
+    pub fn languages(mut self, languages: Vec<String>) -> Self {
+        self.request.languages = Some(Some(languages));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "languages", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn languages_null(mut self) -> Self {
+        self.request.languages = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "languages", "`."
+    )]
+    #[must_use]
+    pub fn languages_absent(mut self) -> Self {
+        self.request.languages = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "return_language", "`.")]
+    #[must_use]
+    pub fn return_language(mut self, return_language: bool) -> Self {
+        self.request.return_language = Some(return_language);
+        self
+    }
     #[doc = concat!("Set the optional request-body field `", "speaker_references", "`.")]
     #[must_use]
     pub fn speaker_references(
@@ -6220,6 +6293,34 @@ impl<'a> AudioApiV1TranscriptionsPostStreamBuilder<'a> {
     #[must_use]
     pub fn language_absent(mut self) -> Self {
         self.request.language = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "languages", "`.")]
+    #[must_use]
+    pub fn languages(mut self, languages: Vec<String>) -> Self {
+        self.request.languages = Some(Some(languages));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "languages", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn languages_null(mut self) -> Self {
+        self.request.languages = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "languages", "`."
+    )]
+    #[must_use]
+    pub fn languages_absent(mut self) -> Self {
+        self.request.languages = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "return_language", "`.")]
+    #[must_use]
+    pub fn return_language(mut self, return_language: bool) -> Self {
+        self.request.return_language = Some(return_language);
         self
     }
     #[doc = concat!("Set the optional request-body field `", "speaker_references", "`.")]
@@ -6386,6 +6487,34 @@ impl<'a> AudioApiV1TranscriptionsPostStreamSseBuilder<'a> {
     #[must_use]
     pub fn language_absent(mut self) -> Self {
         self.request.language = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "languages", "`.")]
+    #[must_use]
+    pub fn languages(mut self, languages: Vec<String>) -> Self {
+        self.request.languages = Some(Some(languages));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "languages", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn languages_null(mut self) -> Self {
+        self.request.languages = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "languages", "`."
+    )]
+    #[must_use]
+    pub fn languages_absent(mut self) -> Self {
+        self.request.languages = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "return_language", "`.")]
+    #[must_use]
+    pub fn return_language(mut self, return_language: bool) -> Self {
+        self.request.return_language = Some(return_language);
         self
     }
     #[doc = concat!("Set the optional request-body field `", "speaker_references", "`.")]
@@ -7804,6 +7933,30 @@ impl<'a> ComputeFilteredRunStatisticsV2Builder<'a> {
         }
         self
     }
+    #[doc = concat!("Set the optional request-body field `", "statuses", "`.")]
+    #[must_use]
+    pub fn statuses(mut self, statuses: Vec<RecordExecutionStatus>) -> Self {
+        let request = self.request.get_or_insert_with(Default::default);
+        request.statuses = Some(Some(statuses));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "statuses", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn statuses_null(mut self) -> Self {
+        let request = self.request.get_or_insert_with(Default::default);
+        request.statuses = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable request-body field `", "statuses", "`.")]
+    #[must_use]
+    pub fn statuses_absent(mut self) -> Self {
+        if let Some(request) = self.request.as_mut() {
+            request.statuses = None;
+        }
+        self
+    }
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
@@ -8062,6 +8215,101 @@ impl<'a> CountInputTokensBuilder<'a> {
         self,
     ) -> Result<CountResponseInputTokensResponse, ApiOpError<serde_json::Value>> {
         self.client.count_input_tokens(self.request).await
+    }
+}
+#[doc = concat!("Additive request builder for `", "create_destination", "`.")]
+#[must_use]
+pub struct CreateDestinationBuilder<'a> {
+    client: &'a HttpClient,
+    request: CreateDestinationRequest,
+}
+impl<'a> CreateDestinationBuilder<'a> {
+    /// Replace the complete request body.
+    #[must_use]
+    pub fn request(mut self, request: CreateDestinationRequest) -> Self {
+        self.request = request;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "enabled", "`.")]
+    #[must_use]
+    pub fn enabled(mut self, enabled: bool) -> Self {
+        self.request.enabled = Some(enabled);
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "headers", "`.")]
+    #[must_use]
+    pub fn headers(mut self, headers: CreateDestinationRequestHeaders) -> Self {
+        self.request.headers = Some(Some(headers));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "headers", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn headers_null(mut self) -> Self {
+        self.request.headers = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable request-body field `", "headers", "`.")]
+    #[must_use]
+    pub fn headers_absent(mut self) -> Self {
+        self.request.headers = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "insecure", "`.")]
+    #[must_use]
+    pub fn insecure(mut self, insecure: bool) -> Self {
+        self.request.insecure = Some(insecure);
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "sampling", "`.")]
+    #[must_use]
+    pub fn sampling(mut self, sampling: PipelineConfigSampling) -> Self {
+        self.request.sampling = Some(Some(sampling));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "sampling", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn sampling_null(mut self) -> Self {
+        self.request.sampling = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable request-body field `", "sampling", "`.")]
+    #[must_use]
+    pub fn sampling_absent(mut self) -> Self {
+        self.request.sampling = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "workspace_id", "`.")]
+    #[must_use]
+    pub fn workspace_id(mut self, workspace_id: uuid::Uuid) -> Self {
+        self.request.workspace_id = Some(Some(workspace_id));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "workspace_id",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn workspace_id_null(mut self) -> Self {
+        self.request.workspace_id = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "workspace_id", "`."
+    )]
+    #[must_use]
+    pub fn workspace_id_absent(mut self) -> Self {
+        self.request.workspace_id = None;
+        self
+    }
+    /// Send the request through the existing flat operation method.
+    pub async fn send(
+        self,
+    ) -> Result<Destination, ApiOpError<CreateDestinationApiError>> {
+        self.client.create_destination(self.request).await
     }
 }
 #[doc = concat!("Additive request builder for `", "create_response", "`.")]
@@ -8904,46 +9152,6 @@ impl<'a> CreateVoiceBuilder<'a> {
     #[must_use]
     pub fn request(mut self, request: VoiceCreateRequest) -> Self {
         self.request = request;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "age", "`.")]
-    #[must_use]
-    pub fn age(mut self, age: i64) -> Self {
-        self.request.age = Some(Some(age));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "age", "` to JSON null."
-    )]
-    #[must_use]
-    pub fn age_null(mut self) -> Self {
-        self.request.age = Some(None);
-        self
-    }
-    #[doc = concat!("Omit the optional nullable request-body field `", "age", "`.")]
-    #[must_use]
-    pub fn age_absent(mut self) -> Self {
-        self.request.age = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "color", "`.")]
-    #[must_use]
-    pub fn color(mut self, color: String) -> Self {
-        self.request.color = Some(Some(color));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "color", "` to JSON null."
-    )]
-    #[must_use]
-    pub fn color_null(mut self) -> Self {
-        self.request.color = Some(None);
-        self
-    }
-    #[doc = concat!("Omit the optional nullable request-body field `", "color", "`.")]
-    #[must_use]
-    pub fn color_absent(mut self) -> Self {
-        self.request.color = None;
         self
     }
     #[doc = concat!("Set the optional request-body field `", "description", "`.")]
@@ -13789,6 +13997,30 @@ impl<'a> SearchEvaluationRunRecordsV2Builder<'a> {
         }
         self
     }
+    #[doc = concat!("Set the optional request-body field `", "statuses", "`.")]
+    #[must_use]
+    pub fn statuses(mut self, statuses: Vec<RecordExecutionStatus>) -> Self {
+        let request = self.request.get_or_insert_with(Default::default);
+        request.statuses = Some(Some(statuses));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "statuses", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn statuses_null(mut self) -> Self {
+        let request = self.request.get_or_insert_with(Default::default);
+        request.statuses = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable request-body field `", "statuses", "`.")]
+    #[must_use]
+    pub fn statuses_absent(mut self) -> Self {
+        if let Some(request) = self.request.as_mut() {
+            request.statuses = None;
+        }
+        self
+    }
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
@@ -15778,26 +16010,6 @@ impl<'a> UpdateVoiceBuilder<'a> {
     #[must_use]
     pub fn request(mut self, request: VoiceUpdateRequest) -> Self {
         self.request = request;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "age", "`.")]
-    #[must_use]
-    pub fn age(mut self, age: i64) -> Self {
-        self.request.age = Some(Some(age));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "age", "` to JSON null."
-    )]
-    #[must_use]
-    pub fn age_null(mut self) -> Self {
-        self.request.age = Some(None);
-        self
-    }
-    #[doc = concat!("Omit the optional nullable request-body field `", "age", "`.")]
-    #[must_use]
-    pub fn age_absent(mut self) -> Self {
-        self.request.age = None;
         self
     }
     #[doc = concat!("Set the optional request-body field `", "description", "`.")]
@@ -19154,12 +19366,12 @@ impl HttpClient {
     }
     /// List Seat Budgets
     ///
-    /// List each seat's month on the organization's API and Vibe budgets, with the user who holds it: what it used, its
-    /// cap and when it resets, largest use first.
+    /// List the organization's members who hold a seat, with each one's month on the API and Vibe budgets: what they
+    /// used, its cap and when it resets, largest use first.
     ///
-    /// On a plan with seats (Team). Every seat is listed, $0 used included: held ones with their holder, empty ones with
-    /// none (`unassigned_seats` counts them). What seats removed since used is in `removed_seats_used`. Before the plan
-    /// enforces each seat's month, the list is empty and the amounts are null.
+    /// On a plan with seats (Team). Every member who holds a seat is listed, $0 used included; `unassigned_seats` counts
+    /// the seats no one holds. What users who no longer hold a seat used is in `removed_seats_used`. Before the plan
+    /// enforces each member's month, the list is empty and the amounts are null.
     ///
     /// `GET /v1/admin/budget/seats`
     pub async fn admin_list_seat_budgets(
@@ -23136,7 +23348,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(AgentsCompletionApiError::Status422(v));
                             parse_error = None;
@@ -23761,9 +23975,9 @@ impl HttpClient {
             )
         }
     }
-    /// Create Transcription
+    /// Create transcription
     ///
-    /// Create Transcription
+    /// Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions`
     pub async fn audio_api_v1_transcriptions_post(
@@ -23810,8 +24024,16 @@ impl HttpClient {
         if let Some(Some(value)) = &request.language {
             form = form.text("language", value.to_string());
         }
+        if let Some(Some(value)) = &request.languages {
+            for value in value {
+                form = form.text("languages", value.to_string());
+            }
+        }
         let value = &request.model;
         form = form.text("model", value.to_string());
+        if let Some(value) = &request.return_language {
+            form = form.text("return_language", value.to_string());
+        }
         if let Some(value) = &request.speaker_references {
             let part = reqwest::multipart::Part::bytes(
                 serde_json::to_vec(value).map_err(HttpError::serialization_error)?,
@@ -23924,7 +24146,7 @@ impl HttpClient {
     }
     /// Create Streaming Transcription (SSE)
     ///
-    /// Create Streaming Transcription (SSE)
+    /// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions`
     pub async fn audio_api_v1_transcriptions_post_stream(
@@ -23976,8 +24198,16 @@ impl HttpClient {
         if let Some(Some(value)) = &request.language {
             form = form.text("language", value.to_string());
         }
+        if let Some(Some(value)) = &request.languages {
+            for value in value {
+                form = form.text("languages", value.to_string());
+            }
+        }
         let value = &request.model;
         form = form.text("model", value.to_string());
+        if let Some(value) = &request.return_language {
+            form = form.text("return_language", value.to_string());
+        }
         if let Some(value) = &request.speaker_references {
             let part = reqwest::multipart::Part::bytes(
                 serde_json::to_vec(value).map_err(HttpError::serialization_error)?,
@@ -24075,7 +24305,7 @@ impl HttpClient {
     }
     /// Create Streaming Transcription (SSE)
     ///
-    /// Create Streaming Transcription (SSE)
+    /// Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
     ///
     /// `POST /v1/audio/transcriptions`
     ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
@@ -24128,8 +24358,16 @@ impl HttpClient {
         if let Some(Some(value)) = &request.language {
             form = form.text("language", value.to_string());
         }
+        if let Some(Some(value)) = &request.languages {
+            for value in value {
+                form = form.text("languages", value.to_string());
+            }
+        }
         let value = &request.model;
         form = form.text("model", value.to_string());
+        if let Some(value) = &request.return_language {
+            form = form.text("return_language", value.to_string());
+        }
         if let Some(value) = &request.speaker_references {
             let part = reqwest::multipart::Part::bytes(
                 serde_json::to_vec(value).map_err(HttpError::serialization_error)?,
@@ -24814,8 +25052,8 @@ impl HttpClient {
     /// Return the API and Vibe budgets for the current billing period.
     ///
     /// With the `see_org_inference_usage` permission, the organization's budgets. Without it, the user's own on a plan
-    /// with seats, once each seat's month applies: each budget is the month of the seat they hold, as on a plan without
-    /// seats. A user with no seat, or none to show yet, gets a 403.
+    /// with seats, once each member's month applies: each budget is their own month while they hold a seat, as on a plan
+    /// without seats. A user with no seat, or none to show yet, gets a 403.
     ///
     /// `GET /v1/billing/budget`
     pub async fn billing_api_public_get_budget(
@@ -25461,7 +25699,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(ChatClassificationsApiError::Status422(v));
                             parse_error = None;
@@ -25562,7 +25802,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(ChatCompletionApiError::Status422(v));
                             parse_error = None;
@@ -25739,7 +25981,9 @@ impl HttpClient {
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
-                        match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        match serde_json::from_str::<
+                            RequestValidationErrorResponse,
+                        >(&body_text) {
                             Ok(v) => {
                                 typed = Some(ChatCompletionApiError::Status422(v));
                                 parse_error = None;
@@ -25807,7 +26051,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(ChatCompletionApiError::Status422(v));
                             parse_error = None;
@@ -25908,7 +26154,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(ChatModerationsApiError::Status422(v));
                             parse_error = None;
@@ -26009,7 +26257,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(ClassificationsApiError::Status422(v));
                             parse_error = None;
@@ -28909,7 +29159,7 @@ impl HttpClient {
     }
     /// Create Client Session
     ///
-    /// Create a client session. Requires the `create_client_session` permission.
+    /// Create a client session. Requires the `client_sessions.create` permission.
     ///
     /// `POST /v1/client/sessions`
     pub async fn create_client_session(
@@ -29647,6 +29897,157 @@ impl HttpClient {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(CreateDeploymentArchiveApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Create a destination
+    ///
+    /// Create a destination
+    ///
+    /// `POST /v1/observability/destinations`
+    pub async fn create_destination(
+        &self,
+        request: CreateDestinationRequest,
+    ) -> Result<Destination, ApiOpError<CreateDestinationApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, "/v1/observability/destinations"
+        );
+        let mut req = self.http_client.post(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 201u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "201",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<CreateDestinationApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDestinationApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDestinationApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDestinationApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDestinationApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDestinationApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30942,8 +31343,8 @@ impl HttpClient {
     ///
     /// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
     ///
-    /// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
-    /// including one deactivated after repeated failures.
+    /// Any workspace member who sees the trigger and holds the `activate_triggers` workspace permission may deactivate it.
+    /// A trigger already deactivated is returned unchanged, including one deactivated after repeated failures.
     ///
     /// `POST /v1/triggers/{trigger_id}/deactivate`
     pub async fn deactivate_trigger(
@@ -31605,6 +32006,139 @@ impl HttpClient {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(DeleteDeploymentApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Delete a destination
+    ///
+    /// Delete a destination
+    ///
+    /// `DELETE /v1/observability/destinations/{destination_id}`
+    pub async fn delete_destination(
+        &self,
+        destination_id: impl AsRef<str>,
+    ) -> Result<(), ApiOpError<DeleteDestinationApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/observability/destinations/{}",
+            __pct_encode_path_segment(destination_id.as_ref()))
+        );
+        let mut req = self.http_client.delete(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            req = req.header(name, value);
+        }
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 204u16 {
+            let _ = body_text;
+            let _ = raw_body;
+            let _ = headers;
+            Ok(())
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "204",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<DeleteDestinationApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDestinationApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDestinationApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDestinationApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDestinationApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDestinationApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33098,7 +33632,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(EmbeddingsApiError::Status422(v));
                             parse_error = None;
@@ -34445,7 +34981,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(FimCompletionApiError::Status422(v));
                             parse_error = None;
@@ -34622,7 +35160,9 @@ impl HttpClient {
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
-                        match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        match serde_json::from_str::<
+                            RequestValidationErrorResponse,
+                        >(&body_text) {
                             Ok(v) => {
                                 typed = Some(FimCompletionApiError::Status422(v));
                                 parse_error = None;
@@ -34690,7 +35230,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(FimCompletionApiError::Status422(v));
                             parse_error = None;
@@ -36749,6 +37291,155 @@ impl HttpClient {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(GetDeploymentLogsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get a destination
+    ///
+    /// Get a destination
+    ///
+    /// `GET /v1/observability/destinations/{destination_id}`
+    pub async fn get_destination(
+        &self,
+        destination_id: impl AsRef<str>,
+    ) -> Result<Destination, ApiOpError<GetDestinationApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/observability/destinations/{}",
+            __pct_encode_path_segment(destination_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetDestinationApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetDestinationApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetDestinationApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetDestinationApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetDestinationApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetDestinationApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39672,8 +40363,8 @@ impl HttpClient {
     ///
     /// Retrieve a service account.
     ///
-    /// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
-    /// Only the former returns the account's `role_ids`.
+    /// To see `role_ids`, you need `service_accounts.get_any` on the account's workspace or its parent organization.
+    /// Callers with limited read access receive `role_ids: null`.
     ///
     /// `GET /v1/service-accounts/{service_account_id}`
     pub async fn get_service_account(
@@ -48334,6 +49025,171 @@ impl HttpClient {
             )
         }
     }
+    /// List destinations
+    ///
+    /// List destinations, newest first. A user holding the organization-level destinations permission, signed in without an API key, gets the destinations of every workspace of the organization (scope 'organization'); everyone else gets those of the session's workspace (scope 'workspace'). Each destination carries its workspace_id. `q` searches destination names in both scopes.
+    ///
+    /// `GET /v1/observability/destinations`
+    pub async fn list_destinations(
+        &self,
+        page_size: Option<i64>,
+        page: Option<i64>,
+        q: Option<impl AsRef<str>>,
+    ) -> Result<DestinationsResponse, ApiOpError<ListDestinationsApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, "/v1/observability/destinations"
+        );
+        let mut req = self.http_client.get(request_url);
+        {
+            let mut query_params: Vec<(String, String)> = Vec::new();
+            if let Some(v) = page_size {
+                query_params.push(("page_size".to_string(), v.to_string()));
+            }
+            if let Some(v) = page {
+                query_params.push(("page".to_string(), v.to_string()));
+            }
+            if let Some(v) = q {
+                query_params.push(("q".to_string(), v.as_ref().to_string()));
+            }
+            if !query_params.is_empty() {
+                req = req.query(&query_params);
+            }
+        }
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<ListDestinationsApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(ListDestinationsApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(ListDestinationsApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(ListDestinationsApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(ListDestinationsApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(ListDestinationsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
     /// List managed indexes
     ///
     /// Lists all managed search indexes for the current workspace.
@@ -50342,7 +51198,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(ModerationsApiError::Status422(v));
                             parse_error = None;
@@ -50548,7 +51406,9 @@ impl HttpClient {
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                    match serde_json::from_str::<
+                        RequestValidationErrorResponse,
+                    >(&body_text) {
                         Ok(v) => {
                             typed = Some(OcrApiError::Status422(v));
                             parse_error = None;
@@ -59375,6 +60235,159 @@ impl HttpClient {
             )
         }
     }
+    /// Update a destination
+    ///
+    /// Replace a destination. When headers are omitted or empty, the stored headers are kept, unless the protocol, endpoint or insecure flag changes. Sent headers replace the whole stored set, and null headers clear it. Header values are never returned.
+    ///
+    /// `PUT /v1/observability/destinations/{destination_id}`
+    pub async fn update_destination(
+        &self,
+        destination_id: impl AsRef<str>,
+        request: UpdateDestinationRequest,
+    ) -> Result<Destination, ApiOpError<UpdateDestinationApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/observability/destinations/{}",
+            __pct_encode_path_segment(destination_id.as_ref()))
+        );
+        let mut req = self.http_client.put(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<UpdateDestinationApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDestinationApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDestinationApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDestinationApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDestinationApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDestinationApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
     /// Update a document's fields in a managed index
     ///
     /// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
@@ -60179,7 +61192,7 @@ impl HttpClient {
     }
     /// Update voice metadata
     ///
-    /// Update voice metadata (name, gender, languages, age, tags, retention notice).
+    /// Update voice metadata (name, gender, languages, tags, description, retention notice).
     ///
     /// `PATCH /v1/audio/voices/{voice_id}`
     pub async fn update_voice(
@@ -64198,34 +65211,17 @@ impl HttpClient {
     ///
     /// List Organization members and pending invitations.
     ///
-    /// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
-    /// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
-    /// `include_inactive` on every request.
+    /// To collect the full list, pass the `next_cursor` of each response as `cursor` on the next
+    /// request until it is `null`. Keep the same `page_size` and `include_inactive` on every request.
     ///
-    /// **Guarantees with a cursor.**
-    /// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
-    ///   unique and never change, so the order is the same on every request.
-    /// - Each membership and each pending invitation is returned at most once, even if members are
-    ///   added, removed or deactivated while you page.
-    /// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
-    ///   is not returned.
-    /// - A member removed and added back during the walk gets a new membership, so it can appear again
-    ///   under the same `uuid`. Key your export on `uuid` and ignore repeats.
-    /// - A member or invitation created during the collection is returned if you reach the end of the
-    ///   list after it was created.
-    /// - `total` is not computed (`null`), so it cannot change between pages.
-    /// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
-    ///   exhausted, later pages return it empty while the other continues.
-    /// - A page can contain fewer than `page_size` members without being the last one: only a `null`
-    ///   `next_cursor` marks the end.
+    /// - Each page holds up to `page_size` members and up to `page_size` invitations. When one list is
+    ///   exhausted, it comes back empty while the other continues: only a `null` `next_cursor` marks
+    ///   the end.
+    /// - Each membership and each invitation is returned at most once. A member removed and added back
+    ///   during the walk can appear again under the same `uuid`.
+    /// - `total` is `null` when paginating with a cursor.
     ///
-    /// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
-    /// returns `total`, but it will be removed in a future version. Page windows shift when the
-    /// organization changes between requests, so use the cursor to read a complete list. The
-    /// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
-    /// the cursor at any point.
-    ///
-    /// An invalid `cursor` returns a 400.
+    /// `page` is deprecated and will be removed in a future version. An invalid `cursor` returns a 400.
     ///
     /// `GET /v1/admin/users`
     pub async fn users_api_admin_users_get_users(
@@ -66375,6 +67371,26 @@ impl HttpClient {
         CountInputTokensBuilder {
             client: self,
             request: CountResponseInputTokensRequest::new(input, model),
+        }
+    }
+    #[doc = concat!("Start an additive builder for `", "create_destination", "`.")]
+    pub fn create_destination_builder(
+        &self,
+        endpoint: String,
+        name: String,
+        protocol: CreateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> CreateDestinationBuilder<'_> {
+        CreateDestinationBuilder {
+            client: self,
+            request: CreateDestinationRequest::new(
+                endpoint,
+                name,
+                protocol,
+                selectors,
+                slug,
+            ),
         }
     }
     #[doc = concat!("Start an additive builder for `", "create_response", "`.")]

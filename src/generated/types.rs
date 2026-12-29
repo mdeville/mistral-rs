@@ -2078,12 +2078,6 @@ pub struct VoiceUpdateRequest {
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
-    pub age: Option<Option<i64>>,
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
     pub description: Option<Option<String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -2139,18 +2133,6 @@ pub struct VoiceListPage {
 ///Schema for voice response
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct VoiceResponse {
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
-    pub age: Option<Option<i64>>,
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
-    pub color: Option<Option<String>>,
     pub created_at: jiff::Timestamp,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -2184,6 +2166,7 @@ pub struct VoiceResponse {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub tags: Option<Option<Vec<String>>>,
+    ///Seconds cut from the end of the uploaded sample to fit the maximum reference duration. Only set in the create response. Null when nothing was cut, or when the upload does not state its duration.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -2297,18 +2280,6 @@ pub struct VoiceCreateRequest {
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
-    pub age: Option<Option<i64>>,
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
-    pub color: Option<Option<String>>,
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
     pub description: Option<Option<String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -2350,8 +2321,6 @@ impl VoiceCreateRequest {
     pub fn new(name: String) -> Self {
         Self {
             name,
-            age: None,
-            color: None,
             description: None,
             gender: None,
             languages: None,
@@ -2378,42 +2347,6 @@ impl VoiceCreateRequestBuilder {
         Self {
             value: VoiceCreateRequest::new(name),
         }
-    }
-    #[doc = concat!("Set the optional nullable `", "age", "` request field to a value.")]
-    pub fn age(mut self, age: i64) -> Self {
-        self.value.age = Some(Some(age));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable `", "age", "` request field to JSON null."
-    )]
-    pub fn age_null(mut self) -> Self {
-        self.value.age = Some(None);
-        self
-    }
-    #[doc = concat!("Omit the optional nullable `", "age", "` request field.")]
-    pub fn age_absent(mut self) -> Self {
-        self.value.age = None;
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable `", "color", "` request field to a value."
-    )]
-    pub fn color(mut self, color: String) -> Self {
-        self.value.color = Some(Some(color));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable `", "color", "` request field to JSON null."
-    )]
-    pub fn color_null(mut self) -> Self {
-        self.value.color = Some(None);
-        self
-    }
-    #[doc = concat!("Omit the optional nullable `", "color", "` request field.")]
-    pub fn color_absent(mut self) -> Self {
-        self.value.color = None;
-        self
     }
     #[doc = concat!(
         "Set the optional nullable `", "description", "` request field to a value."
@@ -5690,6 +5623,206 @@ pub type UpdateDocumentRequestAttributesAdditionalPropertyArrayInlineA324B480D4B
 pub type UpdateDocumentRequestAttributesAdditionalPropertyArrayInline = Vec<f64>;
 ///Array variant in union
 pub type UpdateDocumentRequestAttributesAdditionalPropertyArray = Vec<i64>;
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct UpdateDestinationRequest {
+    pub enabled: bool,
+    ///Constraint: minLength=1, maxLength=1000
+    pub endpoint: String,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub headers: Option<Option<UpdateDestinationRequestHeaders>>,
+    pub insecure: bool,
+    ///Constraint: minLength=1, maxLength=200
+    pub name: String,
+    pub protocol: UpdateDestinationRequestProtocol,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub sampling: Option<Option<PipelineConfigSampling>>,
+    ///Constraint: minItems=1
+    pub selectors: Vec<PipelineConfigSelector>,
+    ///Constraint: minLength=1, maxLength=240, pattern=`^[a-z0-9][a-z0-9_-]*$`
+    pub slug: String,
+}
+impl UpdateDestinationRequest {
+    /// Construct this request with every required wire field.
+    pub fn new(
+        enabled: bool,
+        endpoint: String,
+        insecure: bool,
+        name: String,
+        protocol: UpdateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> Self {
+        Self {
+            enabled,
+            endpoint,
+            insecure,
+            name,
+            protocol,
+            selectors,
+            slug,
+            headers: None,
+            sampling: None,
+        }
+    }
+    /// Start a dependency-free builder with every required wire field.
+    pub fn builder(
+        enabled: bool,
+        endpoint: String,
+        insecure: bool,
+        name: String,
+        protocol: UpdateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> UpdateDestinationRequestBuilder {
+        UpdateDestinationRequestBuilder::new(
+            enabled,
+            endpoint,
+            insecure,
+            name,
+            protocol,
+            selectors,
+            slug,
+        )
+    }
+}
+///Dependency-free builder for [`UpdateDestinationRequest`].
+#[derive(Debug, Clone)]
+#[must_use]
+pub struct UpdateDestinationRequestBuilder {
+    value: UpdateDestinationRequest,
+}
+impl UpdateDestinationRequestBuilder {
+    /// Start a builder with every required wire field.
+    pub fn new(
+        enabled: bool,
+        endpoint: String,
+        insecure: bool,
+        name: String,
+        protocol: UpdateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> Self {
+        Self {
+            value: UpdateDestinationRequest::new(
+                enabled,
+                endpoint,
+                insecure,
+                name,
+                protocol,
+                selectors,
+                slug,
+            ),
+        }
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "headers", "` request field to a value."
+    )]
+    pub fn headers(mut self, headers: UpdateDestinationRequestHeaders) -> Self {
+        self.value.headers = Some(Some(headers));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "headers", "` request field to JSON null."
+    )]
+    pub fn headers_null(mut self) -> Self {
+        self.value.headers = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "headers", "` request field.")]
+    pub fn headers_absent(mut self) -> Self {
+        self.value.headers = None;
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "sampling", "` request field to a value."
+    )]
+    pub fn sampling(mut self, sampling: PipelineConfigSampling) -> Self {
+        self.value.sampling = Some(Some(sampling));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "sampling", "` request field to JSON null."
+    )]
+    pub fn sampling_null(mut self) -> Self {
+        self.value.sampling = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "sampling", "` request field.")]
+    pub fn sampling_absent(mut self) -> Self {
+        self.value.sampling = None;
+        self
+    }
+    /// Finish building the request model.
+    pub fn build(self) -> UpdateDestinationRequest {
+        self.value
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum UpdateDestinationRequestProtocol {
+    #[default]
+    Grpc,
+    HttpProtobuf,
+    HttpJson,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for UpdateDestinationRequestProtocol {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "grpc" => Ok(UpdateDestinationRequestProtocol::Grpc),
+            "http/protobuf" => Ok(UpdateDestinationRequestProtocol::HttpProtobuf),
+            "http/json" => Ok(UpdateDestinationRequestProtocol::HttpJson),
+            _ => Ok(UpdateDestinationRequestProtocol::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for UpdateDestinationRequestProtocol {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl UpdateDestinationRequestProtocol {
+    pub fn as_str(&self) -> &str {
+        match self {
+            UpdateDestinationRequestProtocol::Grpc => "grpc",
+            UpdateDestinationRequestProtocol::HttpProtobuf => "http/protobuf",
+            UpdateDestinationRequestProtocol::HttpJson => "http/json",
+            UpdateDestinationRequestProtocol::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for UpdateDestinationRequestProtocol {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for UpdateDestinationRequestProtocol {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+#[derive(Debug, Clone, Deserialize, Serialize, Default)]
+pub struct UpdateDestinationRequestHeaders {
+    /// Additional properties matching the spec's
+    /// `additionalProperties` value schema.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, String>,
+}
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct UpdateDeploymentRequest {
     #[serde(
@@ -6636,6 +6769,7 @@ impl AsRef<str> for TriggerStatusValue {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionStreamEvents {
+    ///Payload of the event.
     pub data: TranscriptionStreamEventsData,
     pub event: TranscriptionStreamEventTypes,
 }
@@ -6808,12 +6942,16 @@ impl AsRef<str> for TurnDetectionEagerEndEventType {
         self.as_str()
     }
 }
+///A piece of the transcript, sent as soon as it is generated.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionStreamTextDelta {
+    ///Next piece of the transcript. Concatenate the pieces in order to get the full transcript.
     pub text: String,
+    ///Type of the event, always `transcription.text.delta`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<TranscriptionStreamTextDeltaType>,
 }
+///Type of the event, always `transcription.text.delta`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum TranscriptionStreamTextDeltaType {
     #[default]
@@ -6837,20 +6975,27 @@ impl AsRef<str> for TranscriptionStreamTextDeltaType {
         self.as_str()
     }
 }
+///A segment of the transcript, sent instead of text deltas when timestamps or diarization are requested.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionStreamSegmentDelta {
+    ///End time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
     pub end: Option<f64>,
+    ///Speaker of the segment when the audio is diarized: `speaker_1`, `speaker_2` and so on, the name given in `speaker_references` for a matching speaker, or `unknown`. Null without diarization.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub speaker_id: Option<Option<String>>,
+    ///Start time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
     pub start: Option<f64>,
+    ///Text of the segment, with its leading space if it has one: concatenate the segments in order to get the full transcript.
     pub text: String,
+    ///Type of the event, always `transcription.segment`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<TranscriptionStreamSegmentDeltaType>,
 }
+///Type of the event, always `transcription.segment`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum TranscriptionStreamSegmentDeltaType {
     #[default]
@@ -6874,13 +7019,17 @@ impl AsRef<str> for TranscriptionStreamSegmentDeltaType {
         self.as_str()
     }
 }
+///Language detected in the audio.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionStreamLanguage {
+    ///Language detected in the audio, as a BCP 47 language tag.
     ///Constraint: pattern=`^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]+)*$`
     pub audio_language: String,
+    ///Type of the event, always `transcription.language`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<TranscriptionStreamLanguageType>,
 }
+///Type of the event, always `transcription.language`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum TranscriptionStreamLanguageType {
     #[default]
@@ -6933,6 +7082,7 @@ impl AsRef<str> for TranscriptionStreamFlushDoneType {
         self.as_str()
     }
 }
+///Payload of the event.
 #[derive(Debug, Clone)]
 pub enum TranscriptionStreamEventsData {
     TranscriptionStreamTextDelta(TranscriptionStreamTextDelta),
@@ -7776,17 +7926,24 @@ impl AsRef<str> for TranscriptionStreamEventTypes {
         self.as_str()
     }
 }
+///Last event of the stream, with the full transcription and the usage of the request.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionStreamDone {
+    ///Language detected in the audio, as a BCP 47 language tag. Null if the language was not detected: set `return_language` to detect it.
     pub language: Option<String>,
+    ///Model that transcribed the audio.
     pub model: String,
+    ///Segments of the transcript. Empty unless timestamps or diarization are requested.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<Vec<TranscriptionSegmentChunk>>,
+    ///Full transcript of the audio.
     pub text: String,
+    ///Type of the event, always `transcription.done`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<TranscriptionStreamDoneType>,
     pub usage: UsageInfo,
 }
+///Type of the event, always `transcription.done`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum TranscriptionStreamDoneType {
     #[default]
@@ -7810,35 +7967,47 @@ impl AsRef<str> for TranscriptionStreamDoneType {
         self.as_str()
     }
 }
+///Transcription of the input audio.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionResponse {
+    ///Language detected in the audio, as a BCP 47 language tag. Null if the language was not detected: set `return_language` to detect it.
     pub language: Option<String>,
+    ///Model that transcribed the audio.
     pub model: String,
+    ///Segments of the transcript. Empty unless timestamps or diarization are requested.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<Vec<TranscriptionSegmentChunk>>,
+    ///Full transcript of the audio.
     pub text: String,
     pub usage: UsageInfo,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TranscriptionSegmentChunk {
+    ///End time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
     pub end: Option<f64>,
+    ///Confidence score of the segment. Transcription responses do not set it.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub score: Option<Option<f64>>,
+    ///Speaker of the segment when the audio is diarized: `speaker_1`, `speaker_2` and so on, the name given in `speaker_references` for a matching speaker, or `unknown`. Null without diarization.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub speaker_id: Option<Option<String>>,
+    ///Start time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
     pub start: Option<f64>,
+    ///Text of the segment, with its leading space if it has one: concatenate the segments in order to get the full transcript.
     pub text: String,
+    ///Type of the chunk, always `transcription_segment`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<TranscriptionSegmentChunkType>,
 }
+///Type of the chunk, always `transcription_segment`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum TranscriptionSegmentChunkType {
     #[default]
@@ -9598,12 +9767,21 @@ pub struct SpendingCapUsage {
     ///Always 0: Vibe usage is included in `usage`.
     pub vibe_usage: f64,
 }
+/**Last event of the stream, sent after the last audio chunk, with the usage of the request.
+
+For speech, `usage` counts audio samples, not tokens:
+- `completion_tokens` is the number of audio samples generated.
+- `total_tokens` is `prompt_tokens` plus `completion_tokens`.
+
+Speech is billed by the number of characters in `input`, not by these counts.*/
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct SpeechStreamDone {
+    ///Type of the event, always `speech.audio.done`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<SpeechStreamDoneType>,
     pub usage: UsageInfo,
 }
+///Type of the event, always `speech.audio.done`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum SpeechStreamDoneType {
     #[default]
@@ -9627,12 +9805,16 @@ impl AsRef<str> for SpeechStreamDoneType {
         self.as_str()
     }
 }
+///A chunk of the generated audio.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct SpeechStreamAudioDelta {
+    ///Next chunk of the generated audio in the requested `response_format`, base64-encoded. Decode the chunks and concatenate them in order to get the full audio. With `pcm`, each chunk holds 32-bit float little-endian samples.
     pub audio_data: String,
+    ///Type of the event, always `speech.audio.delta`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<SpeechStreamAudioDeltaType>,
 }
+///Type of the event, always `speech.audio.delta`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum SpeechStreamAudioDeltaType {
     #[default]
@@ -9708,7 +9890,7 @@ pub struct SpeechRequest {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub prompt_cache_key: Option<Option<String>>,
-    ///The audio reference for generating the speech.
+    ///The audio reference for generating the speech. Cannot be combined with voice_id.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -9719,7 +9901,7 @@ pub struct SpeechRequest {
     pub response_format: Option<SpeechOutputFormat>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stream: Option<bool>,
-    ///The preset or custom voice to use for generating the speech.
+    ///The preset or custom voice to use for generating the speech. Cannot be combined with ref_audio.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -10027,7 +10209,7 @@ impl SpeechRequestBuilder {
         self.value
     }
 }
-///The audio reference for generating the speech.
+///The audio reference for generating the speech. Cannot be combined with voice_id.
 pub type SpeechRequestRefAudio = String;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct SpeechRequestPhonemeHints {
@@ -15145,6 +15327,52 @@ impl AsRef<str> for ResponsesCompletedEventType {
         self.as_str()
     }
 }
+/**The body of a 422 for a request that fails validation.
+
+`param` is the field of the first error. `detail` lists every error with its location, as FastAPI does, but leaves
+out the values (`input`, `ctx`): they echo the request back.*/
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct RequestValidationErrorResponse {
+    pub code: i64,
+    pub detail: Vec<ValidationErrorDetail>,
+    pub message: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object: Option<String>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub param: Option<Option<String>>,
+    pub r#type: String,
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct ValidationErrorDetail {
+    pub loc: Vec<ValidationErrorDetailLocItemUnion>,
+    pub msg: String,
+    pub r#type: String,
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(untagged)]
+pub enum ValidationErrorDetailLocItemUnion {
+    String(String),
+    Integer(i64),
+}
+impl From<String> for ValidationErrorDetailLocItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ValidationErrorDetailLocItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for ValidationErrorDetailLocItemUnion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct RemoveWorkspaceMembersIN {
     ///Workspace members to remove.
@@ -16380,6 +16608,13 @@ pub struct Projects {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ProcessingStatus {
     pub document_id: uuid::Uuid,
+    ///Why processing failed, when the cause is outside the document. Set only when `process_status` is `error`.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub process_error_code: Option<Option<DocumentProcessErrorCode>>,
     pub process_status: ProcessStatus,
     pub processing_status: String,
 }
@@ -16561,6 +16796,7 @@ pub enum ApiZone {
     Global,
     Us,
     Eu,
+    EuMistral,
     /// Custom or unknown model identifier
     Custom(String),
 }
@@ -16574,6 +16810,7 @@ impl<'de> serde::Deserialize<'de> for ApiZone {
             "global" => Ok(ApiZone::Global),
             "us" => Ok(ApiZone::Us),
             "eu" => Ok(ApiZone::Eu),
+            "eu_mistral" => Ok(ApiZone::EuMistral),
             _ => Ok(ApiZone::Custom(value)),
         }
     }
@@ -16592,6 +16829,7 @@ impl ApiZone {
             ApiZone::Global => "global",
             ApiZone::Us => "us",
             ApiZone::Eu => "eu",
+            ApiZone::EuMistral => "eu_mistral",
             ApiZone::Custom(s) => s.as_str(),
         }
     }
@@ -17933,7 +18171,7 @@ pub struct OrganizationAdminUsersOUT {
     pub invites: Vec<AdminOrganizationInviteOUT>,
     ///Organization members on this page.
     pub members: Vec<AdminOrganizationMemberOUT>,
-    ///Opaque token to pass as `cursor` to get the next page. `null` when there are no more members and invitations. Members and invitations are each ordered by a stable, unique key, so following the cursor returns each membership and each invitation at most once even if the organization changes between requests. Rows removed before the walk reaches them are not returned, and a member removed and added back during the walk can appear again under the same `uuid`: key on `uuid` and ignore repeats.
+    ///Opaque token to pass as `cursor` to get the next page. `null` when there are no more members and invitations.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -21794,7 +22032,7 @@ pub struct ModerationResponse {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ModerationRequest {
-    ///Text to moderate.
+    ///Text or content chunks to moderate: one input, or a batch of inputs.
     pub input: ModerationRequestInput,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -21899,12 +22137,14 @@ pub struct ModerationRequestMetadata {
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
 }
-///Text to moderate.
+///Text or content chunks to moderate: one input, or a batch of inputs.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum ModerationRequestInput {
     String(String),
     ModerationRequestInputStringArray(ModerationRequestInputStringArray),
+    ModerationContentChunks(ModerationContentChunks),
+    ModerationContentChunksArray(ModerationContentChunksArray),
 }
 impl From<String> for ModerationRequestInput {
     fn from(value: String) -> Self {
@@ -21921,8 +22161,20 @@ impl From<ModerationRequestInputStringArray> for ModerationRequestInput {
         Self::ModerationRequestInputStringArray(value)
     }
 }
+impl From<ModerationContentChunks> for ModerationRequestInput {
+    fn from(value: ModerationContentChunks) -> Self {
+        Self::ModerationContentChunks(value)
+    }
+}
+impl From<ModerationContentChunksArray> for ModerationRequestInput {
+    fn from(value: ModerationContentChunksArray) -> Self {
+        Self::ModerationContentChunksArray(value)
+    }
+}
 ///Array variant in union
 pub type ModerationRequestInputStringArray = Vec<String>;
+///Array variant in union
+pub type ModerationContentChunksArray = Vec<ModerationContentChunks>;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct ModerationObject {
     ///Moderation result thresholds
@@ -21947,6 +22199,211 @@ pub struct ModerationObjectCategories {
     /// `additionalProperties` value schema.
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, bool>,
+}
+pub type ModerationContentChunks = Vec<ModerationContentChunk>;
+#[derive(Debug, Clone)]
+pub enum ModerationContentChunk {
+    TextChunk(TextChunk),
+    ImageURLChunk(ImageURLChunk),
+    /// An unrecognized discriminator tag and its complete JSON payload.
+    Unknown(serde_json::Value),
+}
+impl From<TextChunk> for ModerationContentChunk {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ImageURLChunk> for ModerationContentChunk {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl serde::Serialize for ModerationContentChunk {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        match self {
+            Self::TextChunk(payload) => {
+                let mut value = serde_json::to_value(payload)
+                    .map_err(serde::ser::Error::custom)?;
+                let object = value
+                    .as_object_mut()
+                    .ok_or_else(|| {
+                        serde::ser::Error::custom(
+                            concat!(
+                                "discriminated union variant `", stringify!(TextChunk),
+                                "` did not serialize as an object",
+                            ),
+                        )
+                    })?;
+                match object.get("type") {
+                    Some(
+                        serde_json::Value::String(tag),
+                    ) if matches!(tag.as_str(), "text") => {}
+                    Some(serde_json::Value::String(tag)) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                format!(
+                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
+                                    "type", stringify!(TextChunk),
+                                ),
+                            ),
+                        );
+                    }
+                    Some(_) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                concat!(
+                                    "discriminator `", "type",
+                                    "` did not serialize as a string",
+                                ),
+                            ),
+                        );
+                    }
+                    None => {
+                        object
+                            .insert(
+                                "type".to_string(),
+                                serde_json::Value::String("text".to_string()),
+                            );
+                    }
+                }
+                value.serialize(serializer)
+            }
+            Self::ImageURLChunk(payload) => {
+                let mut value = serde_json::to_value(payload)
+                    .map_err(serde::ser::Error::custom)?;
+                let object = value
+                    .as_object_mut()
+                    .ok_or_else(|| {
+                        serde::ser::Error::custom(
+                            concat!(
+                                "discriminated union variant `", stringify!(ImageURLChunk),
+                                "` did not serialize as an object",
+                            ),
+                        )
+                    })?;
+                match object.get("type") {
+                    Some(
+                        serde_json::Value::String(tag),
+                    ) if matches!(tag.as_str(), "image_url") => {}
+                    Some(serde_json::Value::String(tag)) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                format!(
+                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
+                                    "type", stringify!(ImageURLChunk),
+                                ),
+                            ),
+                        );
+                    }
+                    Some(_) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                concat!(
+                                    "discriminator `", "type",
+                                    "` did not serialize as a string",
+                                ),
+                            ),
+                        );
+                    }
+                    None => {
+                        object
+                            .insert(
+                                "type".to_string(),
+                                serde_json::Value::String("image_url".to_string()),
+                            );
+                    }
+                }
+                value.serialize(serializer)
+            }
+            Self::Unknown(value) => value.serialize(serializer),
+        }
+    }
+}
+impl<'de> serde::Deserialize<'de> for ModerationContentChunk {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = serde_json::Value::deserialize(deserializer)?;
+        let discriminator = match value.get("type") {
+            Some(serde_json::Value::String(discriminator)) => {
+                Some(discriminator.as_str())
+            }
+            Some(_) => {
+                return Err(
+                    serde::de::Error::custom(
+                        concat!("non-string discriminator `", "type", "`",),
+                    ),
+                );
+            }
+            None => None,
+        };
+        match discriminator {
+            Some(discriminator) => {
+                match discriminator {
+                    "text" => {
+                        serde_json::from_value::<TextChunk>(value)
+                            .map(Self::TextChunk)
+                            .map_err(serde::de::Error::custom)
+                    }
+                    "image_url" => {
+                        serde_json::from_value::<ImageURLChunk>(value)
+                            .map(Self::ImageURLChunk)
+                            .map_err(serde::de::Error::custom)
+                    }
+                    _ => Ok(Self::Unknown(value)),
+                }
+            }
+            None => {
+                let mut structural_match: Option<(Self, &'static str)> = None;
+                if let Ok(payload) = serde_json::from_value::<TextChunk>(value.clone()) {
+                    if let Some((_, first_name)) = &structural_match {
+                        return Err(
+                            serde::de::Error::custom(
+                                format!(
+                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
+                                    "type", first_name, stringify!(TextChunk),
+                                ),
+                            ),
+                        );
+                    }
+                    structural_match = Some((
+                        Self::TextChunk(payload),
+                        stringify!(TextChunk),
+                    ));
+                }
+                if let Ok(payload) = serde_json::from_value::<
+                    ImageURLChunk,
+                >(value.clone()) {
+                    if let Some((_, first_name)) = &structural_match {
+                        return Err(
+                            serde::de::Error::custom(
+                                format!(
+                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
+                                    "type", first_name, stringify!(ImageURLChunk),
+                                ),
+                            ),
+                        );
+                    }
+                    structural_match = Some((
+                        Self::ImageURLChunk(payload),
+                        stringify!(ImageURLChunk),
+                    ));
+                }
+                structural_match
+                    .map(|(payload, _)| payload)
+                    .ok_or_else(|| serde::de::Error::custom(
+                        concat!(
+                            "missing string discriminator `", "type",
+                            "` and no tagless branch matched",
+                        ),
+                    ))
+            }
+        }
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct ModelList {
@@ -24076,6 +24533,8 @@ pub type ListTriggersResponse = Vec<Trigger>;
 pub struct Trigger {
     pub action: TriggerAction,
     pub creator_id: uuid::Uuid,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creator_type: Option<CreatorType>,
     pub customer_id: uuid::Uuid,
     ///When the trigger was deactivated. Null while it is active
     #[serde(
@@ -24111,6 +24570,7 @@ pub enum TriggerState {
     Active,
     DeactivatedByUser,
     DeactivatedAfterRepeatedFailures,
+    DeactivatedByMistral,
     /// Custom or unknown model identifier
     Custom(String),
 }
@@ -24126,6 +24586,7 @@ impl<'de> serde::Deserialize<'de> for TriggerState {
             "deactivated_after_repeated_failures" => {
                 Ok(TriggerState::DeactivatedAfterRepeatedFailures)
             }
+            "deactivated_by_mistral" => Ok(TriggerState::DeactivatedByMistral),
             _ => Ok(TriggerState::Custom(value)),
         }
     }
@@ -24146,6 +24607,7 @@ impl TriggerState {
             TriggerState::DeactivatedAfterRepeatedFailures => {
                 "deactivated_after_repeated_failures"
             }
+            TriggerState::DeactivatedByMistral => "deactivated_by_mistral",
             TriggerState::Custom(s) => s.as_str(),
         }
     }
@@ -24172,6 +24634,8 @@ pub struct TriggerMetadata {
 pub struct Webhook {
     pub created_at: jiff::Timestamp,
     pub creator_id: uuid::Uuid,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creator_type: Option<CreatorType>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -24233,6 +24697,55 @@ pub struct Webhook {
 pub struct TriggerAction {
     pub primitive_id: String,
     pub r#type: TriggerActionType,
+}
+///The kind of principal that `creator_id` names.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum CreatorType {
+    #[default]
+    User,
+    ServiceAccount,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for CreatorType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "user" => Ok(CreatorType::User),
+            "service_account" => Ok(CreatorType::ServiceAccount),
+            _ => Ok(CreatorType::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for CreatorType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl CreatorType {
+    pub fn as_str(&self) -> &str {
+        match self {
+            CreatorType::User => "user",
+            CreatorType::ServiceAccount => "service_account",
+            CreatorType::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for CreatorType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for CreatorType {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct ListSkillsResponse {
@@ -24341,6 +24854,7 @@ pub enum ServiceAccountKind {
     #[default]
     Service,
     Agent,
+    App,
     /// Custom or unknown model identifier
     Custom(String),
 }
@@ -24353,6 +24867,7 @@ impl<'de> serde::Deserialize<'de> for ServiceAccountKind {
         match value.as_str() {
             "service" => Ok(ServiceAccountKind::Service),
             "agent" => Ok(ServiceAccountKind::Agent),
+            "app" => Ok(ServiceAccountKind::App),
             _ => Ok(ServiceAccountKind::Custom(value)),
         }
     }
@@ -24370,6 +24885,7 @@ impl ServiceAccountKind {
         match self {
             ServiceAccountKind::Service => "service",
             ServiceAccountKind::Agent => "agent",
+            ServiceAccountKind::App => "app",
             ServiceAccountKind::Custom(s) => s.as_str(),
         }
     }
@@ -27548,6 +28064,9 @@ pub struct IngestionPipelineConfigurationPipelineComposition {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct GetBudgetResponse {
     pub api_budget: BudgetDetail,
+    ///Whether API and Vibe usage draw one budget in this billing period. When true, the API and Vibe fields both report that one budget, windows included: show it once, and don't add the two.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merged: Option<bool>,
     pub vibe_budget: BudgetDetail,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -28235,6 +28754,13 @@ pub struct FTModelCard {
     pub job: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_context_length: Option<i64>,
+    ///The most images one request may hold; null when the model takes no images or its limit is unknown.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub max_images: Option<Option<i64>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -28245,6 +28771,13 @@ pub struct FTModelCard {
     pub object: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owned_by: Option<String>,
+    ///API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub reasoning_efforts: Option<Option<Vec<String>>>,
     pub root: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<FTModelCardType>,
@@ -29234,6 +29767,20 @@ pub struct EvaluationRunV2WithRefsResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub goal_results: Option<EvaluationRunV2WithRefsResponseGoalResults>,
     pub id: uuid::Uuid,
+    ///Expected total number of input records in this run. Null for runs created before this counter existed.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub input_record_count: Option<Option<i64>>,
+    ///Timestamp of the most recent liveness heartbeat while the run is in flight. Null when the client never sent a heartbeat.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub last_heartbeat_at: Option<Option<jiff::Timestamp>>,
     #[serde(rename = "metadata_")]
     pub metadata: EvaluationRunV2WithRefsResponseMetadata,
     pub name: String,
@@ -29256,6 +29803,13 @@ pub struct EvaluationRunV2WithRefsResponse {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub passed: Option<Option<bool>>,
+    ///Ephemeral live progress snapshot reported by the running worker (generation counters and up to 50 currently active records). Cleared once the run reaches a terminal status.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub progress_snapshot: Option<Option<RunProgressSnapshot>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -29283,6 +29837,13 @@ pub struct EvaluationRunV2WithRefsResponse {
     pub statistics: Option<EvaluationRunV2WithRefsResponseStatistics>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+    ///Short machine-readable reason when a run settled abnormally (for example 'heartbeat_timeout' when cancelled by the staleness reaper).
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub status_reason: Option<Option<String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -29380,6 +29941,20 @@ pub struct EvaluationRunV2Response {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub goal_results: Option<EvaluationRunV2ResponseGoalResults>,
     pub id: uuid::Uuid,
+    ///Expected total number of input records in this run. Null for runs created before this counter existed.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub input_record_count: Option<Option<i64>>,
+    ///Timestamp of the most recent liveness heartbeat while the run is in flight. Null when the client never sent a heartbeat.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub last_heartbeat_at: Option<Option<jiff::Timestamp>>,
     #[serde(rename = "metadata_")]
     pub metadata: EvaluationRunV2ResponseMetadata,
     pub name: String,
@@ -29396,6 +29971,13 @@ pub struct EvaluationRunV2Response {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub passed: Option<Option<bool>>,
+    ///Ephemeral live progress snapshot reported by the running worker (generation counters and up to 50 currently active records). Cleared once the run reaches a terminal status.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub progress_snapshot: Option<Option<RunProgressSnapshot>>,
     ///Records whose results were uploaded so far, failed or not. Null for runs created before this counter existed.
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -29417,6 +29999,13 @@ pub struct EvaluationRunV2Response {
     pub statistics: Option<EvaluationRunV2ResponseStatistics>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+    ///Short machine-readable reason when a run settled abnormally (for example 'heartbeat_timeout' when cancelled by the staleness reaper).
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub status_reason: Option<Option<String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -29480,6 +30069,54 @@ pub struct EvaluationRunV2ResponseRunInfo {
     /// `additionalProperties` value schema.
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, JsonValue>,
+}
+/**Ephemeral live progress snapshot reported by a running client on heartbeats.
+
+Cleared when the run reaches a terminal status. Older clients omit it; the UI falls back to
+run-level record counters.*/
+#[derive(Debug, Clone, Deserialize, Serialize, Default)]
+pub struct RunProgressSnapshot {
+    ///Constraint: maxItems=50
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_records: Option<Vec<ActiveRecordProgress>>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub active_records_total: Option<Option<i64>>,
+    ///Constraint: minimum=0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completed_generations: Option<i64>,
+    ///Constraint: minimum=0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub failed_generations: Option<i64>,
+    ///Constraint: minimum=0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub running_generations: Option<i64>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub total_generations: Option<Option<i64>>,
+}
+///Per-record live generation counters reported on heartbeats while a record is in flight.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct ActiveRecordProgress {
+    ///Constraint: minimum=0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub completed_generations: Option<i64>,
+    ///Constraint: minimum=0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub failed_generations: Option<i64>,
+    pub input_record_id: uuid::Uuid,
+    ///Constraint: minimum=0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub running_generations: Option<i64>,
+    ///Constraint: minimum=1
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub total_generations: Option<i64>,
 }
 /**Typed run→optimization back-ref, derived at read from the optimization_run link.
 
@@ -30361,6 +30998,67 @@ pub struct EvaluationRunRecordFilterInput {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub sort: Option<Option<EvaluationRunRecordFilterInputSortInline>>,
+    ///Keep records whose execution status is one of these values.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub statuses: Option<Option<Vec<RecordExecutionStatus>>>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum RecordExecutionStatus {
+    #[default]
+    InProgress,
+    Completed,
+    Failed,
+    Waiting,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for RecordExecutionStatus {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "in_progress" => Ok(RecordExecutionStatus::InProgress),
+            "completed" => Ok(RecordExecutionStatus::Completed),
+            "failed" => Ok(RecordExecutionStatus::Failed),
+            "waiting" => Ok(RecordExecutionStatus::Waiting),
+            _ => Ok(RecordExecutionStatus::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for RecordExecutionStatus {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl RecordExecutionStatus {
+    pub fn as_str(&self) -> &str {
+        match self {
+            RecordExecutionStatus::InProgress => "in_progress",
+            RecordExecutionStatus::Completed => "completed",
+            RecordExecutionStatus::Failed => "failed",
+            RecordExecutionStatus::Waiting => "waiting",
+            RecordExecutionStatus::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for RecordExecutionStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for RecordExecutionStatus {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
 }
 #[derive(Debug, Clone)]
 pub enum EvaluationRunRecordFilterInputSortInline {
@@ -32387,6 +33085,13 @@ pub struct Document {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub number_of_pages: Option<Option<i64>>,
+    ///Why processing failed, when the cause is outside the document. Set only when `process_status` is `error`.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub process_error_code: Option<Option<DocumentProcessErrorCode>>,
     pub process_status: ProcessStatus,
     pub processing_status: String,
     pub size: Option<i64>,
@@ -32480,6 +33185,34 @@ impl ::std::fmt::Display for ProcessStatus {
     }
 }
 impl AsRef<str> for ProcessStatus {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+/**Why a document's processing failed, when the cause is outside the document itself.
+
+Values:
+    BILLING_REFUSED: the organization's billing refused the model calls processing needs (failed payment,
+        pending API tier or exhausted budget).*/
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
+pub enum DocumentProcessErrorCode {
+    #[default]
+    #[serde(rename = "billing_refused")]
+    BillingRefused,
+}
+impl DocumentProcessErrorCode {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::BillingRefused => "billing_refused",
+        }
+    }
+}
+impl ::std::fmt::Display for DocumentProcessErrorCode {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for DocumentProcessErrorCode {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
@@ -32724,6 +33457,146 @@ pub struct DetectionPattern {
     pub name: String,
     ///Constraint: minLength=1
     pub regex: String,
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct DestinationsResponse {
+    pub destinations: PaginatedResultDestination,
+    ///Which destinations are listed: those of every workspace of the organization, or those of the session's workspace.
+    pub scope: DestinationsResponseScope,
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct PaginatedResultDestination {
+    pub count: i64,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub next: Option<Option<String>>,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub previous: Option<Option<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub results: Option<Vec<Destination>>,
+}
+///Which destinations are listed: those of every workspace of the organization, or those of the session's workspace.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum DestinationsResponseScope {
+    #[default]
+    Organization,
+    Workspace,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for DestinationsResponseScope {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "organization" => Ok(DestinationsResponseScope::Organization),
+            "workspace" => Ok(DestinationsResponseScope::Workspace),
+            _ => Ok(DestinationsResponseScope::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for DestinationsResponseScope {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl DestinationsResponseScope {
+    pub fn as_str(&self) -> &str {
+        match self {
+            DestinationsResponseScope::Organization => "organization",
+            DestinationsResponseScope::Workspace => "workspace",
+            DestinationsResponseScope::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for DestinationsResponseScope {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for DestinationsResponseScope {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct Destination {
+    pub created_at: jiff::Timestamp,
+    pub enabled: bool,
+    pub endpoint: String,
+    pub header_names: Vec<String>,
+    pub id: uuid::Uuid,
+    pub insecure: bool,
+    pub name: String,
+    pub protocol: DestinationProtocol,
+    pub sampling: Option<PipelineConfigSampling>,
+    pub selectors: Vec<PipelineConfigSelector>,
+    pub slug: String,
+    pub updated_at: jiff::Timestamp,
+    pub workspace_id: uuid::Uuid,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum DestinationProtocol {
+    #[default]
+    Grpc,
+    HttpProtobuf,
+    HttpJson,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for DestinationProtocol {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "grpc" => Ok(DestinationProtocol::Grpc),
+            "http/protobuf" => Ok(DestinationProtocol::HttpProtobuf),
+            "http/json" => Ok(DestinationProtocol::HttpJson),
+            _ => Ok(DestinationProtocol::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for DestinationProtocol {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl DestinationProtocol {
+    pub fn as_str(&self) -> &str {
+        match self {
+            DestinationProtocol::Grpc => "grpc",
+            DestinationProtocol::HttpProtobuf => "http/protobuf",
+            DestinationProtocol::HttpJson => "http/json",
+            DestinationProtocol::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for DestinationProtocol {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for DestinationProtocol {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct DeploymentWorkerListResponse {
@@ -40732,67 +41605,6 @@ impl CreatePipelineRequestBuilder {
         self.value
     }
 }
-#[derive(Debug, Clone, Deserialize, Serialize)]
-pub struct PipelineConfigSelector {
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
-    pub filter: Option<Option<String>>,
-    pub source_kind: SourceKind,
-}
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub enum SourceKind {
-    #[default]
-    Span,
-    Log,
-    Metric,
-    /// Custom or unknown model identifier
-    Custom(String),
-}
-impl<'de> serde::Deserialize<'de> for SourceKind {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        let value = String::deserialize(deserializer)?;
-        match value.as_str() {
-            "span" => Ok(SourceKind::Span),
-            "log" => Ok(SourceKind::Log),
-            "metric" => Ok(SourceKind::Metric),
-            _ => Ok(SourceKind::Custom(value)),
-        }
-    }
-}
-impl serde::Serialize for SourceKind {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        serializer.serialize_str(self.as_str())
-    }
-}
-impl SourceKind {
-    pub fn as_str(&self) -> &str {
-        match self {
-            SourceKind::Span => "span",
-            SourceKind::Log => "log",
-            SourceKind::Metric => "metric",
-            SourceKind::Custom(s) => s.as_str(),
-        }
-    }
-}
-impl ::std::fmt::Display for SourceKind {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-impl AsRef<str> for SourceKind {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
-}
 ///The scorer selected to build a judge pipeline configuration.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct LlmJudgeReference {
@@ -40806,244 +41618,6 @@ pub struct LlmJudgeReference {
     pub sampling: Option<Option<PipelineConfigSampling>>,
     ///Constraint: minLength=1, maxLength=200, pattern=`^[a-z0-9][a-z0-9-]*$`
     pub slug: String,
-}
-#[derive(Debug, Clone)]
-pub enum PipelineConfigSampling {
-    ProbabilisticSampling(ProbabilisticSampling),
-    AttributeHashSampling(AttributeHashSampling),
-    /// An unrecognized discriminator tag and its complete JSON payload.
-    Unknown(serde_json::Value),
-}
-impl From<ProbabilisticSampling> for PipelineConfigSampling {
-    fn from(value: ProbabilisticSampling) -> Self {
-        Self::ProbabilisticSampling(value)
-    }
-}
-impl From<AttributeHashSampling> for PipelineConfigSampling {
-    fn from(value: AttributeHashSampling) -> Self {
-        Self::AttributeHashSampling(value)
-    }
-}
-impl serde::Serialize for PipelineConfigSampling {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        match self {
-            Self::ProbabilisticSampling(payload) => {
-                let mut value = serde_json::to_value(payload)
-                    .map_err(serde::ser::Error::custom)?;
-                let object = value
-                    .as_object_mut()
-                    .ok_or_else(|| {
-                        serde::ser::Error::custom(
-                            concat!(
-                                "discriminated union variant `",
-                                stringify!(ProbabilisticSampling),
-                                "` did not serialize as an object",
-                            ),
-                        )
-                    })?;
-                match object.get("type") {
-                    Some(
-                        serde_json::Value::String(tag),
-                    ) if matches!(tag.as_str(), "probabilistic") => {}
-                    Some(serde_json::Value::String(tag)) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                format!(
-                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
-                                    "type", stringify!(ProbabilisticSampling),
-                                ),
-                            ),
-                        );
-                    }
-                    Some(_) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                concat!(
-                                    "discriminator `", "type",
-                                    "` did not serialize as a string",
-                                ),
-                            ),
-                        );
-                    }
-                    None => {
-                        object
-                            .insert(
-                                "type".to_string(),
-                                serde_json::Value::String("probabilistic".to_string()),
-                            );
-                    }
-                }
-                value.serialize(serializer)
-            }
-            Self::AttributeHashSampling(payload) => {
-                let mut value = serde_json::to_value(payload)
-                    .map_err(serde::ser::Error::custom)?;
-                let object = value
-                    .as_object_mut()
-                    .ok_or_else(|| {
-                        serde::ser::Error::custom(
-                            concat!(
-                                "discriminated union variant `",
-                                stringify!(AttributeHashSampling),
-                                "` did not serialize as an object",
-                            ),
-                        )
-                    })?;
-                match object.get("type") {
-                    Some(
-                        serde_json::Value::String(tag),
-                    ) if matches!(tag.as_str(), "attribute_hash") => {}
-                    Some(serde_json::Value::String(tag)) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                format!(
-                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
-                                    "type", stringify!(AttributeHashSampling),
-                                ),
-                            ),
-                        );
-                    }
-                    Some(_) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                concat!(
-                                    "discriminator `", "type",
-                                    "` did not serialize as a string",
-                                ),
-                            ),
-                        );
-                    }
-                    None => {
-                        object
-                            .insert(
-                                "type".to_string(),
-                                serde_json::Value::String("attribute_hash".to_string()),
-                            );
-                    }
-                }
-                value.serialize(serializer)
-            }
-            Self::Unknown(value) => value.serialize(serializer),
-        }
-    }
-}
-impl<'de> serde::Deserialize<'de> for PipelineConfigSampling {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        let value = serde_json::Value::deserialize(deserializer)?;
-        let discriminator = match value.get("type") {
-            Some(serde_json::Value::String(discriminator)) => {
-                Some(discriminator.as_str())
-            }
-            Some(_) => {
-                return Err(
-                    serde::de::Error::custom(
-                        concat!("non-string discriminator `", "type", "`",),
-                    ),
-                );
-            }
-            None => None,
-        };
-        match discriminator {
-            Some(discriminator) => {
-                match discriminator {
-                    "probabilistic" => {
-                        serde_json::from_value::<ProbabilisticSampling>(value)
-                            .map(Self::ProbabilisticSampling)
-                            .map_err(serde::de::Error::custom)
-                    }
-                    "attribute_hash" => {
-                        serde_json::from_value::<AttributeHashSampling>(value)
-                            .map(Self::AttributeHashSampling)
-                            .map_err(serde::de::Error::custom)
-                    }
-                    _ => Ok(Self::Unknown(value)),
-                }
-            }
-            None => {
-                let mut structural_match: Option<(Self, &'static str)> = None;
-                if let Ok(payload) = serde_json::from_value::<
-                    ProbabilisticSampling,
-                >(value.clone()) {
-                    if let Some((_, first_name)) = &structural_match {
-                        return Err(
-                            serde::de::Error::custom(
-                                format!(
-                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
-                                    "type", first_name, stringify!(ProbabilisticSampling),
-                                ),
-                            ),
-                        );
-                    }
-                    structural_match = Some((
-                        Self::ProbabilisticSampling(payload),
-                        stringify!(ProbabilisticSampling),
-                    ));
-                }
-                if let Ok(payload) = serde_json::from_value::<
-                    AttributeHashSampling,
-                >(value.clone()) {
-                    if let Some((_, first_name)) = &structural_match {
-                        return Err(
-                            serde::de::Error::custom(
-                                format!(
-                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
-                                    "type", first_name, stringify!(AttributeHashSampling),
-                                ),
-                            ),
-                        );
-                    }
-                    structural_match = Some((
-                        Self::AttributeHashSampling(payload),
-                        stringify!(AttributeHashSampling),
-                    ));
-                }
-                structural_match
-                    .map(|(payload, _)| payload)
-                    .ok_or_else(|| serde::de::Error::custom(
-                        concat!(
-                            "missing string discriminator `", "type",
-                            "` and no tagless branch matched",
-                        ),
-                    ))
-            }
-        }
-    }
-}
-#[derive(Debug, Clone, Deserialize, Serialize)]
-pub struct ProbabilisticSampling {
-    ///Constraint: maximum=100, exclusiveMinimum=0
-    pub percentage: f64,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<ProbabilisticSamplingType>,
-}
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
-pub enum ProbabilisticSamplingType {
-    #[default]
-    #[serde(rename = "probabilistic")]
-    Probabilistic,
-}
-impl ProbabilisticSamplingType {
-    pub fn as_str(&self) -> &'static str {
-        match self {
-            Self::Probabilistic => "probabilistic",
-        }
-    }
-}
-impl ::std::fmt::Display for ProbabilisticSamplingType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-impl AsRef<str> for ProbabilisticSamplingType {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct LlmJudgeReferenceMapping {
@@ -42752,6 +43326,528 @@ impl AsRef<str> for FilePurpose {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct CreateDestinationRequest {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    ///Constraint: minLength=1, maxLength=1000
+    pub endpoint: String,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub headers: Option<Option<CreateDestinationRequestHeaders>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub insecure: Option<bool>,
+    ///Constraint: minLength=1, maxLength=200
+    pub name: String,
+    pub protocol: CreateDestinationRequestProtocol,
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub sampling: Option<Option<PipelineConfigSampling>>,
+    ///Constraint: minItems=1
+    pub selectors: Vec<PipelineConfigSelector>,
+    ///Constraint: minLength=1, maxLength=240, pattern=`^[a-z0-9][a-z0-9_-]*$`
+    pub slug: String,
+    ///Workspace to create the destination in: one of the caller's organization where the caller can manage destinations. Defaults to the workspace of the API key or session.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub workspace_id: Option<Option<uuid::Uuid>>,
+}
+impl CreateDestinationRequest {
+    /// Construct this request with every required wire field.
+    pub fn new(
+        endpoint: String,
+        name: String,
+        protocol: CreateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> Self {
+        Self {
+            endpoint,
+            name,
+            protocol,
+            selectors,
+            slug,
+            enabled: None,
+            headers: None,
+            insecure: None,
+            sampling: None,
+            workspace_id: None,
+        }
+    }
+    /// Start a dependency-free builder with every required wire field.
+    pub fn builder(
+        endpoint: String,
+        name: String,
+        protocol: CreateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> CreateDestinationRequestBuilder {
+        CreateDestinationRequestBuilder::new(endpoint, name, protocol, selectors, slug)
+    }
+}
+///Dependency-free builder for [`CreateDestinationRequest`].
+#[derive(Debug, Clone)]
+#[must_use]
+pub struct CreateDestinationRequestBuilder {
+    value: CreateDestinationRequest,
+}
+impl CreateDestinationRequestBuilder {
+    /// Start a builder with every required wire field.
+    pub fn new(
+        endpoint: String,
+        name: String,
+        protocol: CreateDestinationRequestProtocol,
+        selectors: Vec<PipelineConfigSelector>,
+        slug: String,
+    ) -> Self {
+        Self {
+            value: CreateDestinationRequest::new(
+                endpoint,
+                name,
+                protocol,
+                selectors,
+                slug,
+            ),
+        }
+    }
+    #[doc = concat!("Set the optional `", "enabled", "` request field.")]
+    pub fn enabled(mut self, enabled: bool) -> Self {
+        self.value.enabled = Some(enabled);
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "headers", "` request field to a value."
+    )]
+    pub fn headers(mut self, headers: CreateDestinationRequestHeaders) -> Self {
+        self.value.headers = Some(Some(headers));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "headers", "` request field to JSON null."
+    )]
+    pub fn headers_null(mut self) -> Self {
+        self.value.headers = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "headers", "` request field.")]
+    pub fn headers_absent(mut self) -> Self {
+        self.value.headers = None;
+        self
+    }
+    #[doc = concat!("Set the optional `", "insecure", "` request field.")]
+    pub fn insecure(mut self, insecure: bool) -> Self {
+        self.value.insecure = Some(insecure);
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "sampling", "` request field to a value."
+    )]
+    pub fn sampling(mut self, sampling: PipelineConfigSampling) -> Self {
+        self.value.sampling = Some(Some(sampling));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "sampling", "` request field to JSON null."
+    )]
+    pub fn sampling_null(mut self) -> Self {
+        self.value.sampling = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "sampling", "` request field.")]
+    pub fn sampling_absent(mut self) -> Self {
+        self.value.sampling = None;
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "workspace_id", "` request field to a value."
+    )]
+    pub fn workspace_id(mut self, workspace_id: uuid::Uuid) -> Self {
+        self.value.workspace_id = Some(Some(workspace_id));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "workspace_id", "` request field to JSON null."
+    )]
+    pub fn workspace_id_null(mut self) -> Self {
+        self.value.workspace_id = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "workspace_id", "` request field.")]
+    pub fn workspace_id_absent(mut self) -> Self {
+        self.value.workspace_id = None;
+        self
+    }
+    /// Finish building the request model.
+    pub fn build(self) -> CreateDestinationRequest {
+        self.value
+    }
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct PipelineConfigSelector {
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub filter: Option<Option<String>>,
+    pub source_kind: SourceKind,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum SourceKind {
+    #[default]
+    Span,
+    Log,
+    Metric,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for SourceKind {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "span" => Ok(SourceKind::Span),
+            "log" => Ok(SourceKind::Log),
+            "metric" => Ok(SourceKind::Metric),
+            _ => Ok(SourceKind::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for SourceKind {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl SourceKind {
+    pub fn as_str(&self) -> &str {
+        match self {
+            SourceKind::Span => "span",
+            SourceKind::Log => "log",
+            SourceKind::Metric => "metric",
+            SourceKind::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for SourceKind {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for SourceKind {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+#[derive(Debug, Clone)]
+pub enum PipelineConfigSampling {
+    ProbabilisticSampling(ProbabilisticSampling),
+    AttributeHashSampling(AttributeHashSampling),
+    /// An unrecognized discriminator tag and its complete JSON payload.
+    Unknown(serde_json::Value),
+}
+impl From<ProbabilisticSampling> for PipelineConfigSampling {
+    fn from(value: ProbabilisticSampling) -> Self {
+        Self::ProbabilisticSampling(value)
+    }
+}
+impl From<AttributeHashSampling> for PipelineConfigSampling {
+    fn from(value: AttributeHashSampling) -> Self {
+        Self::AttributeHashSampling(value)
+    }
+}
+impl serde::Serialize for PipelineConfigSampling {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        match self {
+            Self::ProbabilisticSampling(payload) => {
+                let mut value = serde_json::to_value(payload)
+                    .map_err(serde::ser::Error::custom)?;
+                let object = value
+                    .as_object_mut()
+                    .ok_or_else(|| {
+                        serde::ser::Error::custom(
+                            concat!(
+                                "discriminated union variant `",
+                                stringify!(ProbabilisticSampling),
+                                "` did not serialize as an object",
+                            ),
+                        )
+                    })?;
+                match object.get("type") {
+                    Some(
+                        serde_json::Value::String(tag),
+                    ) if matches!(tag.as_str(), "probabilistic") => {}
+                    Some(serde_json::Value::String(tag)) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                format!(
+                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
+                                    "type", stringify!(ProbabilisticSampling),
+                                ),
+                            ),
+                        );
+                    }
+                    Some(_) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                concat!(
+                                    "discriminator `", "type",
+                                    "` did not serialize as a string",
+                                ),
+                            ),
+                        );
+                    }
+                    None => {
+                        object
+                            .insert(
+                                "type".to_string(),
+                                serde_json::Value::String("probabilistic".to_string()),
+                            );
+                    }
+                }
+                value.serialize(serializer)
+            }
+            Self::AttributeHashSampling(payload) => {
+                let mut value = serde_json::to_value(payload)
+                    .map_err(serde::ser::Error::custom)?;
+                let object = value
+                    .as_object_mut()
+                    .ok_or_else(|| {
+                        serde::ser::Error::custom(
+                            concat!(
+                                "discriminated union variant `",
+                                stringify!(AttributeHashSampling),
+                                "` did not serialize as an object",
+                            ),
+                        )
+                    })?;
+                match object.get("type") {
+                    Some(
+                        serde_json::Value::String(tag),
+                    ) if matches!(tag.as_str(), "attribute_hash") => {}
+                    Some(serde_json::Value::String(tag)) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                format!(
+                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
+                                    "type", stringify!(AttributeHashSampling),
+                                ),
+                            ),
+                        );
+                    }
+                    Some(_) => {
+                        return Err(
+                            serde::ser::Error::custom(
+                                concat!(
+                                    "discriminator `", "type",
+                                    "` did not serialize as a string",
+                                ),
+                            ),
+                        );
+                    }
+                    None => {
+                        object
+                            .insert(
+                                "type".to_string(),
+                                serde_json::Value::String("attribute_hash".to_string()),
+                            );
+                    }
+                }
+                value.serialize(serializer)
+            }
+            Self::Unknown(value) => value.serialize(serializer),
+        }
+    }
+}
+impl<'de> serde::Deserialize<'de> for PipelineConfigSampling {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = serde_json::Value::deserialize(deserializer)?;
+        let discriminator = match value.get("type") {
+            Some(serde_json::Value::String(discriminator)) => {
+                Some(discriminator.as_str())
+            }
+            Some(_) => {
+                return Err(
+                    serde::de::Error::custom(
+                        concat!("non-string discriminator `", "type", "`",),
+                    ),
+                );
+            }
+            None => None,
+        };
+        match discriminator {
+            Some(discriminator) => {
+                match discriminator {
+                    "probabilistic" => {
+                        serde_json::from_value::<ProbabilisticSampling>(value)
+                            .map(Self::ProbabilisticSampling)
+                            .map_err(serde::de::Error::custom)
+                    }
+                    "attribute_hash" => {
+                        serde_json::from_value::<AttributeHashSampling>(value)
+                            .map(Self::AttributeHashSampling)
+                            .map_err(serde::de::Error::custom)
+                    }
+                    _ => Ok(Self::Unknown(value)),
+                }
+            }
+            None => {
+                let mut structural_match: Option<(Self, &'static str)> = None;
+                if let Ok(payload) = serde_json::from_value::<
+                    ProbabilisticSampling,
+                >(value.clone()) {
+                    if let Some((_, first_name)) = &structural_match {
+                        return Err(
+                            serde::de::Error::custom(
+                                format!(
+                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
+                                    "type", first_name, stringify!(ProbabilisticSampling),
+                                ),
+                            ),
+                        );
+                    }
+                    structural_match = Some((
+                        Self::ProbabilisticSampling(payload),
+                        stringify!(ProbabilisticSampling),
+                    ));
+                }
+                if let Ok(payload) = serde_json::from_value::<
+                    AttributeHashSampling,
+                >(value.clone()) {
+                    if let Some((_, first_name)) = &structural_match {
+                        return Err(
+                            serde::de::Error::custom(
+                                format!(
+                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
+                                    "type", first_name, stringify!(AttributeHashSampling),
+                                ),
+                            ),
+                        );
+                    }
+                    structural_match = Some((
+                        Self::AttributeHashSampling(payload),
+                        stringify!(AttributeHashSampling),
+                    ));
+                }
+                structural_match
+                    .map(|(payload, _)| payload)
+                    .ok_or_else(|| serde::de::Error::custom(
+                        concat!(
+                            "missing string discriminator `", "type",
+                            "` and no tagless branch matched",
+                        ),
+                    ))
+            }
+        }
+    }
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct ProbabilisticSampling {
+    ///Constraint: maximum=100, exclusiveMinimum=0
+    pub percentage: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<ProbabilisticSamplingType>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
+pub enum ProbabilisticSamplingType {
+    #[default]
+    #[serde(rename = "probabilistic")]
+    Probabilistic,
+}
+impl ProbabilisticSamplingType {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Probabilistic => "probabilistic",
+        }
+    }
+}
+impl ::std::fmt::Display for ProbabilisticSamplingType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for ProbabilisticSamplingType {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum CreateDestinationRequestProtocol {
+    #[default]
+    Grpc,
+    HttpProtobuf,
+    HttpJson,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for CreateDestinationRequestProtocol {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "grpc" => Ok(CreateDestinationRequestProtocol::Grpc),
+            "http/protobuf" => Ok(CreateDestinationRequestProtocol::HttpProtobuf),
+            "http/json" => Ok(CreateDestinationRequestProtocol::HttpJson),
+            _ => Ok(CreateDestinationRequestProtocol::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for CreateDestinationRequestProtocol {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl CreateDestinationRequestProtocol {
+    pub fn as_str(&self) -> &str {
+        match self {
+            CreateDestinationRequestProtocol::Grpc => "grpc",
+            CreateDestinationRequestProtocol::HttpProtobuf => "http/protobuf",
+            CreateDestinationRequestProtocol::HttpJson => "http/json",
+            CreateDestinationRequestProtocol::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for CreateDestinationRequestProtocol {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for CreateDestinationRequestProtocol {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
+}
+#[derive(Debug, Clone, Deserialize, Serialize, Default)]
+pub struct CreateDestinationRequestHeaders {
+    /// Additional properties matching the spec's
+    /// `additionalProperties` value schema.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, String>,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct CreateDeploymentRequest {
@@ -56429,6 +57525,8 @@ pub enum ConnectorErrorCode {
     ConnectorInAnotherWorkspace,
     ConnectionInAnotherWorkspace,
     SharedConnectorUrlsLocked,
+    ServiceAccountShareNotSupported,
+    SharedCredentialsAmbiguous,
     /// Custom or unknown model identifier
     Custom(String),
 }
@@ -56458,6 +57556,12 @@ impl<'de> serde::Deserialize<'de> for ConnectorErrorCode {
             }
             "shared_connector_urls_locked" => {
                 Ok(ConnectorErrorCode::SharedConnectorUrlsLocked)
+            }
+            "service_account_share_not_supported" => {
+                Ok(ConnectorErrorCode::ServiceAccountShareNotSupported)
+            }
+            "shared_credentials_ambiguous" => {
+                Ok(ConnectorErrorCode::SharedCredentialsAmbiguous)
             }
             _ => Ok(ConnectorErrorCode::Custom(value)),
         }
@@ -56491,6 +57595,12 @@ impl ConnectorErrorCode {
             }
             ConnectorErrorCode::SharedConnectorUrlsLocked => {
                 "shared_connector_urls_locked"
+            }
+            ConnectorErrorCode::ServiceAccountShareNotSupported => {
+                "service_account_share_not_supported"
+            }
+            ConnectorErrorCode::SharedCredentialsAmbiguous => {
+                "shared_credentials_ambiguous"
             }
             ConnectorErrorCode::Custom(s) => s.as_str(),
         }
@@ -61160,14 +62270,17 @@ pub struct ResponseBase {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct UsageInfo {
+    ///Number of tokens the model generated.
     #[serde(default)]
     pub completion_tokens: i64,
+    ///Duration of the input audio, in whole seconds rounded down.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub prompt_audio_seconds: Option<Option<i64>>,
+    ///Number of tokens in the input, not counting audio tokens, which `prompt_tokens_details.audio_tokens` counts.
     #[serde(default)]
     pub prompt_tokens: i64,
     #[serde(
@@ -61183,14 +62296,17 @@ pub struct UsageInfo {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub service_tier: Option<Option<String>>,
+    ///Total number of tokens the request used.
     #[serde(default)]
     pub total_tokens: i64,
 }
-///Token usage details for the prompt.
+///Details of the input tokens: how many came from the cache, and how many audio tokens the input had.
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct PromptTokensDetails {
+    ///Number of tokens for the audio in the input. They are not counted in `prompt_tokens`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_tokens: Option<i64>,
+    ///Number of `prompt_tokens` read from the cache. Cached audio tokens are not counted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cached_tokens: Option<i64>,
 }
@@ -63379,7 +64495,9 @@ pub struct BudgetDetail {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub currency: Option<Option<String>>,
-    ///Initial budget allocated for the billing period, expressed in the budget currency.
+    ///Whether the plan includes the budget: `initial_budget`, its month's amount, is more than 0. False when it includes none: for the organization, no budget, not 0% used; for a member's own month, a cap of 0, used up from the start.
+    pub included: bool,
+    ///Deprecated, to be removed: read `included` and `usage_percentage`. Initial budget allocated for the billing period, expressed in the budget currency.
     pub initial_budget: f64,
     ///Whether pay-as-you-go overage is enabled for this budget type. Only meaningful for the Vibe budget.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -63388,9 +64506,26 @@ pub struct BudgetDetail {
     pub reset_at: jiff::Timestamp,
     ///Percentage of the budget consumed for the requested billing period (0-100).
     pub usage_percentage: f64,
-    ///The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`).
+    ///The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`). When `merged`, both budgets list the merged budget's.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub windows: Option<Vec<BudgetWindow>>,
+}
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct BudgetWindow {
+    ///Deprecated, to be removed: read `included` and `usage_percentage`. What the budget pays at most in the window, in the budget currency.
+    pub amount: Option<f64>,
+    ///Whose usage the window counts: `customer` (the organization), `member` (one member's own usage while they hold a seat, on a plan with seats: the user asking, or the member listed) or `user` (the user asking, alone).
+    pub counts_for: String,
+    ///Whether the plan includes an amount in the window: more than 0, shown or not. False when it includes none: on the organization's month, no budget, not 0% used; on a member's or user's own window, a cap of 0, used up from the start.
+    pub included: bool,
+    ///The window: `month` for the budget's billing period (a member's own month included, there), `member_month` for a member's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
+    pub name: String,
+    ///When the window resets. Null for a user's window that starts with their next request.
+    pub resets_at: Option<jiff::Timestamp>,
+    ///Percentage of the window's amount used (0-100).
+    pub usage_percentage: f64,
+    ///Deprecated, to be removed: read `included` and `usage_percentage`. What the budget has paid in the window, in the budget currency.
+    pub used: Option<f64>,
 }
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct BoolFieldDefinition {
@@ -63793,6 +64928,13 @@ pub struct BaseModelCard {
     pub internal: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_context_length: Option<i64>,
+    ///The most images one request may hold; null when the model takes no images or its limit is unknown.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub max_images: Option<Option<i64>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -63803,6 +64945,13 @@ pub struct BaseModelCard {
     pub object: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owned_by: Option<String>,
+    ///API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub reasoning_efforts: Option<Option<Vec<String>>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -63977,6 +65126,9 @@ pub struct AuthenticationConfiguration {
     pub is_default: Option<bool>,
     pub name: String,
     pub scope: ConsumerType,
+    ///The connector now requests OAuth2 scopes these credentials were not obtained with. Reconnecting obtains credentials for the current scopes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scopes_outdated: Option<bool>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -64230,6 +65382,7 @@ pub enum AuthenticationType {
     None,
     GithubApp,
     SlackApp,
+    LinearApp,
     /// Custom or unknown model identifier
     Custom(String),
 }
@@ -64245,6 +65398,7 @@ impl<'de> serde::Deserialize<'de> for AuthenticationType {
             "none" => Ok(AuthenticationType::None),
             "github_app" => Ok(AuthenticationType::GithubApp),
             "slack_app" => Ok(AuthenticationType::SlackApp),
+            "linear_app" => Ok(AuthenticationType::LinearApp),
             _ => Ok(AuthenticationType::Custom(value)),
         }
     }
@@ -64265,6 +65419,7 @@ impl AuthenticationType {
             AuthenticationType::None => "none",
             AuthenticationType::GithubApp => "github_app",
             AuthenticationType::SlackApp => "slack_app",
+            AuthenticationType::LinearApp => "linear_app",
             AuthenticationType::Custom(s) => s.as_str(),
         }
     }
@@ -64308,6 +65463,231 @@ pub struct AuditLogOut {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub workspace_uuid: Option<Option<uuid::Uuid>>,
+}
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum TargetType {
+    #[default]
+    User,
+    UserGroup,
+    Organization,
+    EnterpriseAccount,
+    Workspace,
+    ApiKey,
+    AdminApiKey,
+    ApiKeyPolicy,
+    ServiceAccount,
+    Agent,
+    Skill,
+    Plugin,
+    Prompt,
+    KnowledgeBase,
+    CustomVoice,
+    CapabilityRegistry,
+    Capability,
+    Dataset,
+    FineTuningJob,
+    BatchJob,
+    DataCaptureExtractJob,
+    LeChatConversation,
+    LeChatMemories,
+    LeChatFlashAnswers,
+    LeChatLocalisation,
+    LeChatData,
+    Invoice,
+    Wallet,
+    MonthlyLimit,
+    WorkspaceMonthlyLimit,
+    SpendingLimit,
+    SharedBudget,
+    AutoRecharge,
+    PaymentMethod,
+    Subscription,
+    BillingInfo,
+    ExternalProviderPrices,
+    Library,
+    LibraryDocument,
+    Integration,
+    ConnectorsGateway,
+    ConnectorsDebugger,
+    FeaturePermission,
+    SecretStoreEntry,
+    CrawlerConfig,
+    WebSearchFilter,
+    WebFilters,
+    SharedResource,
+    RateLimitRule,
+    App,
+    Deployment,
+    Domain,
+    PersistentVolume,
+    Secret,
+    Service,
+    TrustedIssuer,
+    Workflow,
+    Schedule,
+    ObservabilityDestination,
+    WebhookEndpoint,
+    GitRepository,
+    /// Custom or unknown model identifier
+    Custom(String),
+}
+impl<'de> serde::Deserialize<'de> for TargetType {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = String::deserialize(deserializer)?;
+        match value.as_str() {
+            "USER" => Ok(TargetType::User),
+            "USER_GROUP" => Ok(TargetType::UserGroup),
+            "ORGANIZATION" => Ok(TargetType::Organization),
+            "ENTERPRISE_ACCOUNT" => Ok(TargetType::EnterpriseAccount),
+            "WORKSPACE" => Ok(TargetType::Workspace),
+            "API_KEY" => Ok(TargetType::ApiKey),
+            "ADMIN_API_KEY" => Ok(TargetType::AdminApiKey),
+            "API_KEY_POLICY" => Ok(TargetType::ApiKeyPolicy),
+            "SERVICE_ACCOUNT" => Ok(TargetType::ServiceAccount),
+            "AGENT" => Ok(TargetType::Agent),
+            "SKILL" => Ok(TargetType::Skill),
+            "PLUGIN" => Ok(TargetType::Plugin),
+            "PROMPT" => Ok(TargetType::Prompt),
+            "KNOWLEDGE_BASE" => Ok(TargetType::KnowledgeBase),
+            "CUSTOM_VOICE" => Ok(TargetType::CustomVoice),
+            "CAPABILITY_REGISTRY" => Ok(TargetType::CapabilityRegistry),
+            "CAPABILITY" => Ok(TargetType::Capability),
+            "DATASET" => Ok(TargetType::Dataset),
+            "FINE_TUNING_JOB" => Ok(TargetType::FineTuningJob),
+            "BATCH_JOB" => Ok(TargetType::BatchJob),
+            "DATA_CAPTURE_EXTRACT_JOB" => Ok(TargetType::DataCaptureExtractJob),
+            "LE_CHAT_CONVERSATION" => Ok(TargetType::LeChatConversation),
+            "LE_CHAT_MEMORIES" => Ok(TargetType::LeChatMemories),
+            "LE_CHAT_FLASH_ANSWERS" => Ok(TargetType::LeChatFlashAnswers),
+            "LE_CHAT_LOCALISATION" => Ok(TargetType::LeChatLocalisation),
+            "LE_CHAT_DATA" => Ok(TargetType::LeChatData),
+            "INVOICE" => Ok(TargetType::Invoice),
+            "WALLET" => Ok(TargetType::Wallet),
+            "MONTHLY_LIMIT" => Ok(TargetType::MonthlyLimit),
+            "WORKSPACE_MONTHLY_LIMIT" => Ok(TargetType::WorkspaceMonthlyLimit),
+            "SPENDING_LIMIT" => Ok(TargetType::SpendingLimit),
+            "SHARED_BUDGET" => Ok(TargetType::SharedBudget),
+            "AUTO_RECHARGE" => Ok(TargetType::AutoRecharge),
+            "PAYMENT_METHOD" => Ok(TargetType::PaymentMethod),
+            "SUBSCRIPTION" => Ok(TargetType::Subscription),
+            "BILLING_INFO" => Ok(TargetType::BillingInfo),
+            "EXTERNAL_PROVIDER_PRICES" => Ok(TargetType::ExternalProviderPrices),
+            "LIBRARY" => Ok(TargetType::Library),
+            "LIBRARY_DOCUMENT" => Ok(TargetType::LibraryDocument),
+            "INTEGRATION" => Ok(TargetType::Integration),
+            "CONNECTORS_GATEWAY" => Ok(TargetType::ConnectorsGateway),
+            "CONNECTORS_DEBUGGER" => Ok(TargetType::ConnectorsDebugger),
+            "FEATURE_PERMISSION" => Ok(TargetType::FeaturePermission),
+            "SECRET_STORE_ENTRY" => Ok(TargetType::SecretStoreEntry),
+            "CRAWLER_CONFIG" => Ok(TargetType::CrawlerConfig),
+            "WEB_SEARCH_FILTER" => Ok(TargetType::WebSearchFilter),
+            "WEB_FILTERS" => Ok(TargetType::WebFilters),
+            "SHARED_RESOURCE" => Ok(TargetType::SharedResource),
+            "RATE_LIMIT_RULE" => Ok(TargetType::RateLimitRule),
+            "APP" => Ok(TargetType::App),
+            "DEPLOYMENT" => Ok(TargetType::Deployment),
+            "DOMAIN" => Ok(TargetType::Domain),
+            "PERSISTENT_VOLUME" => Ok(TargetType::PersistentVolume),
+            "SECRET" => Ok(TargetType::Secret),
+            "SERVICE" => Ok(TargetType::Service),
+            "TRUSTED_ISSUER" => Ok(TargetType::TrustedIssuer),
+            "WORKFLOW" => Ok(TargetType::Workflow),
+            "SCHEDULE" => Ok(TargetType::Schedule),
+            "OBSERVABILITY_DESTINATION" => Ok(TargetType::ObservabilityDestination),
+            "WEBHOOK_ENDPOINT" => Ok(TargetType::WebhookEndpoint),
+            "GIT_REPOSITORY" => Ok(TargetType::GitRepository),
+            _ => Ok(TargetType::Custom(value)),
+        }
+    }
+}
+impl serde::Serialize for TargetType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl TargetType {
+    pub fn as_str(&self) -> &str {
+        match self {
+            TargetType::User => "USER",
+            TargetType::UserGroup => "USER_GROUP",
+            TargetType::Organization => "ORGANIZATION",
+            TargetType::EnterpriseAccount => "ENTERPRISE_ACCOUNT",
+            TargetType::Workspace => "WORKSPACE",
+            TargetType::ApiKey => "API_KEY",
+            TargetType::AdminApiKey => "ADMIN_API_KEY",
+            TargetType::ApiKeyPolicy => "API_KEY_POLICY",
+            TargetType::ServiceAccount => "SERVICE_ACCOUNT",
+            TargetType::Agent => "AGENT",
+            TargetType::Skill => "SKILL",
+            TargetType::Plugin => "PLUGIN",
+            TargetType::Prompt => "PROMPT",
+            TargetType::KnowledgeBase => "KNOWLEDGE_BASE",
+            TargetType::CustomVoice => "CUSTOM_VOICE",
+            TargetType::CapabilityRegistry => "CAPABILITY_REGISTRY",
+            TargetType::Capability => "CAPABILITY",
+            TargetType::Dataset => "DATASET",
+            TargetType::FineTuningJob => "FINE_TUNING_JOB",
+            TargetType::BatchJob => "BATCH_JOB",
+            TargetType::DataCaptureExtractJob => "DATA_CAPTURE_EXTRACT_JOB",
+            TargetType::LeChatConversation => "LE_CHAT_CONVERSATION",
+            TargetType::LeChatMemories => "LE_CHAT_MEMORIES",
+            TargetType::LeChatFlashAnswers => "LE_CHAT_FLASH_ANSWERS",
+            TargetType::LeChatLocalisation => "LE_CHAT_LOCALISATION",
+            TargetType::LeChatData => "LE_CHAT_DATA",
+            TargetType::Invoice => "INVOICE",
+            TargetType::Wallet => "WALLET",
+            TargetType::MonthlyLimit => "MONTHLY_LIMIT",
+            TargetType::WorkspaceMonthlyLimit => "WORKSPACE_MONTHLY_LIMIT",
+            TargetType::SpendingLimit => "SPENDING_LIMIT",
+            TargetType::SharedBudget => "SHARED_BUDGET",
+            TargetType::AutoRecharge => "AUTO_RECHARGE",
+            TargetType::PaymentMethod => "PAYMENT_METHOD",
+            TargetType::Subscription => "SUBSCRIPTION",
+            TargetType::BillingInfo => "BILLING_INFO",
+            TargetType::ExternalProviderPrices => "EXTERNAL_PROVIDER_PRICES",
+            TargetType::Library => "LIBRARY",
+            TargetType::LibraryDocument => "LIBRARY_DOCUMENT",
+            TargetType::Integration => "INTEGRATION",
+            TargetType::ConnectorsGateway => "CONNECTORS_GATEWAY",
+            TargetType::ConnectorsDebugger => "CONNECTORS_DEBUGGER",
+            TargetType::FeaturePermission => "FEATURE_PERMISSION",
+            TargetType::SecretStoreEntry => "SECRET_STORE_ENTRY",
+            TargetType::CrawlerConfig => "CRAWLER_CONFIG",
+            TargetType::WebSearchFilter => "WEB_SEARCH_FILTER",
+            TargetType::WebFilters => "WEB_FILTERS",
+            TargetType::SharedResource => "SHARED_RESOURCE",
+            TargetType::RateLimitRule => "RATE_LIMIT_RULE",
+            TargetType::App => "APP",
+            TargetType::Deployment => "DEPLOYMENT",
+            TargetType::Domain => "DOMAIN",
+            TargetType::PersistentVolume => "PERSISTENT_VOLUME",
+            TargetType::Secret => "SECRET",
+            TargetType::Service => "SERVICE",
+            TargetType::TrustedIssuer => "TRUSTED_ISSUER",
+            TargetType::Workflow => "WORKFLOW",
+            TargetType::Schedule => "SCHEDULE",
+            TargetType::ObservabilityDestination => "OBSERVABILITY_DESTINATION",
+            TargetType::WebhookEndpoint => "WEBHOOK_ENDPOINT",
+            TargetType::GitRepository => "GIT_REPOSITORY",
+            TargetType::Custom(s) => s.as_str(),
+        }
+    }
+}
+impl ::std::fmt::Display for TargetType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+impl AsRef<str> for TargetType {
+    fn as_ref(&self) -> &str {
+        self.as_str()
+    }
 }
 ///Details about the affected resource.
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
@@ -64416,6 +65796,7 @@ pub enum AuditLogEventType {
     BillingSeatRevoke,
     BillingPriorityServiceTierUpdated,
     BillingPriorityServiceTierRemoved,
+    BillingExternalProviderPricesSet,
     LeChatConversationCreated,
     LeChatTemporaryConversationCreated,
     LeChatTemporaryConversationConverted,
@@ -64633,6 +66014,63 @@ pub enum AuditLogEventType {
     ObservabilityDestinationUpdated,
     ObservabilityDestinationDeleted,
     AppDomainRename,
+    GitServerPush,
+    GitServerRepoCreate,
+    GitServerRepoFork,
+    GitServerRepoImport,
+    GitServerRepoDelete,
+    GitServerRepoBulkDelete,
+    GitServerRepoRestore,
+    GitServerRepoPrivate,
+    GitServerRepoManagedBy,
+    GitServerRepoRoleSet,
+    GitServerRepoRoleDelete,
+    GitServerTokenRevoke,
+    GitServerFetchTokenMint,
+    GitServerFetchTokenRevoke,
+    GitServerTagCreate,
+    GitServerBranchCreate,
+    GitServerBranchUpdate,
+    GitServerMergeRequestOpen,
+    GitServerMergeRequestMerge,
+    GitServerMergeRequestClose,
+    GitServerMergeRequestReopen,
+    GitServerMergeRequestEdit,
+    GitServerMergeRequestApprove,
+    GitServerMergeRequestRequestChanges,
+    GitServerMergeRequestUnapprove,
+    GitServerReviewComment,
+    GitServerReviewResolve,
+    GitServerCheckSet,
+    GitServerRequiredApprovalsSet,
+    GitServerRequiredChecksSet,
+    GitServerBranchRulesSet,
+    GitServerMergeOnlyBranchesSet,
+    GitServerBypassActorsSet,
+    GitServerMergeStrategiesSet,
+    GitServerMergeDefaultsSet,
+    GitServerCloneSettingsSet,
+    GitServerVerifiedSignaturesSet,
+    GitServerSigningKeyAdd,
+    GitServerSigningKeyDelete,
+    GitServerSshKeyAdd,
+    GitServerSshKeyRevoke,
+    GitServerSshDeployKeyAdd,
+    GitServerSshDeployKeyRevoke,
+    GitServerDeployKeyAdd,
+    GitServerDeployKeyRevoke,
+    GitServerCiSecretSet,
+    GitServerCiSecretDelete,
+    GitServerCiSecretRelease,
+    GitServerCiConnect,
+    GitServerOwnerSettingsSet,
+    GitServerDeploySet,
+    GitServerWebhookCreate,
+    GitServerWebhookDelete,
+    GitServerMirrorCreate,
+    GitServerMirrorDelete,
+    GitServerPullMirrorSet,
+    GitServerPullMirrorDelete,
     /// Custom or unknown model identifier
     Custom(String),
 }
@@ -64820,6 +66258,9 @@ impl<'de> serde::Deserialize<'de> for AuditLogEventType {
             }
             "billing.priority_service_tier.removed" => {
                 Ok(AuditLogEventType::BillingPriorityServiceTierRemoved)
+            }
+            "billing.external_provider_prices.set" => {
+                Ok(AuditLogEventType::BillingExternalProviderPricesSet)
             }
             "le_chat.conversation.created" => {
                 Ok(AuditLogEventType::LeChatConversationCreated)
@@ -65254,6 +66695,121 @@ impl<'de> serde::Deserialize<'de> for AuditLogEventType {
                 Ok(AuditLogEventType::ObservabilityDestinationDeleted)
             }
             "app.domain.rename" => Ok(AuditLogEventType::AppDomainRename),
+            "git_server.push" => Ok(AuditLogEventType::GitServerPush),
+            "git_server.repo.create" => Ok(AuditLogEventType::GitServerRepoCreate),
+            "git_server.repo.fork" => Ok(AuditLogEventType::GitServerRepoFork),
+            "git_server.repo.import" => Ok(AuditLogEventType::GitServerRepoImport),
+            "git_server.repo.delete" => Ok(AuditLogEventType::GitServerRepoDelete),
+            "git_server.repo.bulk_delete" => {
+                Ok(AuditLogEventType::GitServerRepoBulkDelete)
+            }
+            "git_server.repo.restore" => Ok(AuditLogEventType::GitServerRepoRestore),
+            "git_server.repo.private" => Ok(AuditLogEventType::GitServerRepoPrivate),
+            "git_server.repo.managed_by" => Ok(AuditLogEventType::GitServerRepoManagedBy),
+            "git_server.repo_role.set" => Ok(AuditLogEventType::GitServerRepoRoleSet),
+            "git_server.repo_role.delete" => {
+                Ok(AuditLogEventType::GitServerRepoRoleDelete)
+            }
+            "git_server.token.revoke" => Ok(AuditLogEventType::GitServerTokenRevoke),
+            "git_server.fetch_token.mint" => {
+                Ok(AuditLogEventType::GitServerFetchTokenMint)
+            }
+            "git_server.fetch_token.revoke" => {
+                Ok(AuditLogEventType::GitServerFetchTokenRevoke)
+            }
+            "git_server.tag.create" => Ok(AuditLogEventType::GitServerTagCreate),
+            "git_server.branch.create" => Ok(AuditLogEventType::GitServerBranchCreate),
+            "git_server.branch.update" => Ok(AuditLogEventType::GitServerBranchUpdate),
+            "git_server.merge_request.open" => {
+                Ok(AuditLogEventType::GitServerMergeRequestOpen)
+            }
+            "git_server.merge_request.merge" => {
+                Ok(AuditLogEventType::GitServerMergeRequestMerge)
+            }
+            "git_server.merge_request.close" => {
+                Ok(AuditLogEventType::GitServerMergeRequestClose)
+            }
+            "git_server.merge_request.reopen" => {
+                Ok(AuditLogEventType::GitServerMergeRequestReopen)
+            }
+            "git_server.merge_request.edit" => {
+                Ok(AuditLogEventType::GitServerMergeRequestEdit)
+            }
+            "git_server.merge_request.approve" => {
+                Ok(AuditLogEventType::GitServerMergeRequestApprove)
+            }
+            "git_server.merge_request.request_changes" => {
+                Ok(AuditLogEventType::GitServerMergeRequestRequestChanges)
+            }
+            "git_server.merge_request.unapprove" => {
+                Ok(AuditLogEventType::GitServerMergeRequestUnapprove)
+            }
+            "git_server.review.comment" => Ok(AuditLogEventType::GitServerReviewComment),
+            "git_server.review.resolve" => Ok(AuditLogEventType::GitServerReviewResolve),
+            "git_server.check.set" => Ok(AuditLogEventType::GitServerCheckSet),
+            "git_server.required_approvals.set" => {
+                Ok(AuditLogEventType::GitServerRequiredApprovalsSet)
+            }
+            "git_server.required_checks.set" => {
+                Ok(AuditLogEventType::GitServerRequiredChecksSet)
+            }
+            "git_server.branch_rules.set" => {
+                Ok(AuditLogEventType::GitServerBranchRulesSet)
+            }
+            "git_server.merge_only_branches.set" => {
+                Ok(AuditLogEventType::GitServerMergeOnlyBranchesSet)
+            }
+            "git_server.bypass_actors.set" => {
+                Ok(AuditLogEventType::GitServerBypassActorsSet)
+            }
+            "git_server.merge_strategies.set" => {
+                Ok(AuditLogEventType::GitServerMergeStrategiesSet)
+            }
+            "git_server.merge_defaults.set" => {
+                Ok(AuditLogEventType::GitServerMergeDefaultsSet)
+            }
+            "git_server.clone_settings.set" => {
+                Ok(AuditLogEventType::GitServerCloneSettingsSet)
+            }
+            "git_server.verified_signatures.set" => {
+                Ok(AuditLogEventType::GitServerVerifiedSignaturesSet)
+            }
+            "git_server.signing_key.add" => Ok(AuditLogEventType::GitServerSigningKeyAdd),
+            "git_server.signing_key.delete" => {
+                Ok(AuditLogEventType::GitServerSigningKeyDelete)
+            }
+            "git_server.ssh_key.add" => Ok(AuditLogEventType::GitServerSshKeyAdd),
+            "git_server.ssh_key.revoke" => Ok(AuditLogEventType::GitServerSshKeyRevoke),
+            "git_server.ssh_deploy_key.add" => {
+                Ok(AuditLogEventType::GitServerSshDeployKeyAdd)
+            }
+            "git_server.ssh_deploy_key.revoke" => {
+                Ok(AuditLogEventType::GitServerSshDeployKeyRevoke)
+            }
+            "git_server.deploy_key.add" => Ok(AuditLogEventType::GitServerDeployKeyAdd),
+            "git_server.deploy_key.revoke" => {
+                Ok(AuditLogEventType::GitServerDeployKeyRevoke)
+            }
+            "git_server.ci_secret.set" => Ok(AuditLogEventType::GitServerCiSecretSet),
+            "git_server.ci_secret.delete" => {
+                Ok(AuditLogEventType::GitServerCiSecretDelete)
+            }
+            "git_server.ci_secret.release" => {
+                Ok(AuditLogEventType::GitServerCiSecretRelease)
+            }
+            "git_server.ci.connect" => Ok(AuditLogEventType::GitServerCiConnect),
+            "git_server.owner_settings.set" => {
+                Ok(AuditLogEventType::GitServerOwnerSettingsSet)
+            }
+            "git_server.deploy.set" => Ok(AuditLogEventType::GitServerDeploySet),
+            "git_server.webhook.create" => Ok(AuditLogEventType::GitServerWebhookCreate),
+            "git_server.webhook.delete" => Ok(AuditLogEventType::GitServerWebhookDelete),
+            "git_server.mirror.create" => Ok(AuditLogEventType::GitServerMirrorCreate),
+            "git_server.mirror.delete" => Ok(AuditLogEventType::GitServerMirrorDelete),
+            "git_server.pull_mirror.set" => Ok(AuditLogEventType::GitServerPullMirrorSet),
+            "git_server.pull_mirror.delete" => {
+                Ok(AuditLogEventType::GitServerPullMirrorDelete)
+            }
             _ => Ok(AuditLogEventType::Custom(value)),
         }
     }
@@ -65432,6 +66988,9 @@ impl AuditLogEventType {
             }
             AuditLogEventType::BillingPriorityServiceTierRemoved => {
                 "billing.priority_service_tier.removed"
+            }
+            AuditLogEventType::BillingExternalProviderPricesSet => {
+                "billing.external_provider_prices.set"
             }
             AuditLogEventType::LeChatConversationCreated => {
                 "le_chat.conversation.created"
@@ -65846,6 +67405,105 @@ impl AuditLogEventType {
                 "observability.destination.deleted"
             }
             AuditLogEventType::AppDomainRename => "app.domain.rename",
+            AuditLogEventType::GitServerPush => "git_server.push",
+            AuditLogEventType::GitServerRepoCreate => "git_server.repo.create",
+            AuditLogEventType::GitServerRepoFork => "git_server.repo.fork",
+            AuditLogEventType::GitServerRepoImport => "git_server.repo.import",
+            AuditLogEventType::GitServerRepoDelete => "git_server.repo.delete",
+            AuditLogEventType::GitServerRepoBulkDelete => "git_server.repo.bulk_delete",
+            AuditLogEventType::GitServerRepoRestore => "git_server.repo.restore",
+            AuditLogEventType::GitServerRepoPrivate => "git_server.repo.private",
+            AuditLogEventType::GitServerRepoManagedBy => "git_server.repo.managed_by",
+            AuditLogEventType::GitServerRepoRoleSet => "git_server.repo_role.set",
+            AuditLogEventType::GitServerRepoRoleDelete => "git_server.repo_role.delete",
+            AuditLogEventType::GitServerTokenRevoke => "git_server.token.revoke",
+            AuditLogEventType::GitServerFetchTokenMint => "git_server.fetch_token.mint",
+            AuditLogEventType::GitServerFetchTokenRevoke => {
+                "git_server.fetch_token.revoke"
+            }
+            AuditLogEventType::GitServerTagCreate => "git_server.tag.create",
+            AuditLogEventType::GitServerBranchCreate => "git_server.branch.create",
+            AuditLogEventType::GitServerBranchUpdate => "git_server.branch.update",
+            AuditLogEventType::GitServerMergeRequestOpen => {
+                "git_server.merge_request.open"
+            }
+            AuditLogEventType::GitServerMergeRequestMerge => {
+                "git_server.merge_request.merge"
+            }
+            AuditLogEventType::GitServerMergeRequestClose => {
+                "git_server.merge_request.close"
+            }
+            AuditLogEventType::GitServerMergeRequestReopen => {
+                "git_server.merge_request.reopen"
+            }
+            AuditLogEventType::GitServerMergeRequestEdit => {
+                "git_server.merge_request.edit"
+            }
+            AuditLogEventType::GitServerMergeRequestApprove => {
+                "git_server.merge_request.approve"
+            }
+            AuditLogEventType::GitServerMergeRequestRequestChanges => {
+                "git_server.merge_request.request_changes"
+            }
+            AuditLogEventType::GitServerMergeRequestUnapprove => {
+                "git_server.merge_request.unapprove"
+            }
+            AuditLogEventType::GitServerReviewComment => "git_server.review.comment",
+            AuditLogEventType::GitServerReviewResolve => "git_server.review.resolve",
+            AuditLogEventType::GitServerCheckSet => "git_server.check.set",
+            AuditLogEventType::GitServerRequiredApprovalsSet => {
+                "git_server.required_approvals.set"
+            }
+            AuditLogEventType::GitServerRequiredChecksSet => {
+                "git_server.required_checks.set"
+            }
+            AuditLogEventType::GitServerBranchRulesSet => "git_server.branch_rules.set",
+            AuditLogEventType::GitServerMergeOnlyBranchesSet => {
+                "git_server.merge_only_branches.set"
+            }
+            AuditLogEventType::GitServerBypassActorsSet => "git_server.bypass_actors.set",
+            AuditLogEventType::GitServerMergeStrategiesSet => {
+                "git_server.merge_strategies.set"
+            }
+            AuditLogEventType::GitServerMergeDefaultsSet => {
+                "git_server.merge_defaults.set"
+            }
+            AuditLogEventType::GitServerCloneSettingsSet => {
+                "git_server.clone_settings.set"
+            }
+            AuditLogEventType::GitServerVerifiedSignaturesSet => {
+                "git_server.verified_signatures.set"
+            }
+            AuditLogEventType::GitServerSigningKeyAdd => "git_server.signing_key.add",
+            AuditLogEventType::GitServerSigningKeyDelete => {
+                "git_server.signing_key.delete"
+            }
+            AuditLogEventType::GitServerSshKeyAdd => "git_server.ssh_key.add",
+            AuditLogEventType::GitServerSshKeyRevoke => "git_server.ssh_key.revoke",
+            AuditLogEventType::GitServerSshDeployKeyAdd => {
+                "git_server.ssh_deploy_key.add"
+            }
+            AuditLogEventType::GitServerSshDeployKeyRevoke => {
+                "git_server.ssh_deploy_key.revoke"
+            }
+            AuditLogEventType::GitServerDeployKeyAdd => "git_server.deploy_key.add",
+            AuditLogEventType::GitServerDeployKeyRevoke => "git_server.deploy_key.revoke",
+            AuditLogEventType::GitServerCiSecretSet => "git_server.ci_secret.set",
+            AuditLogEventType::GitServerCiSecretDelete => "git_server.ci_secret.delete",
+            AuditLogEventType::GitServerCiSecretRelease => "git_server.ci_secret.release",
+            AuditLogEventType::GitServerCiConnect => "git_server.ci.connect",
+            AuditLogEventType::GitServerOwnerSettingsSet => {
+                "git_server.owner_settings.set"
+            }
+            AuditLogEventType::GitServerDeploySet => "git_server.deploy.set",
+            AuditLogEventType::GitServerWebhookCreate => "git_server.webhook.create",
+            AuditLogEventType::GitServerWebhookDelete => "git_server.webhook.delete",
+            AuditLogEventType::GitServerMirrorCreate => "git_server.mirror.create",
+            AuditLogEventType::GitServerMirrorDelete => "git_server.mirror.delete",
+            AuditLogEventType::GitServerPullMirrorSet => "git_server.pull_mirror.set",
+            AuditLogEventType::GitServerPullMirrorDelete => {
+                "git_server.pull_mirror.delete"
+            }
             AuditLogEventType::Custom(s) => s.as_str(),
         }
     }
@@ -65862,50 +67520,66 @@ impl AsRef<str> for AuditLogEventType {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AudioTranscriptionRequestStream {
+    ///Words or phrases likely to appear in the audio, such as names or technical terms, to help the model transcribe them. In a multipart request, repeat the field for each item: a single field is split on commas. Some models accept only single words, without spaces or commas. Not all models support it. See [Bias context and vocabulary](https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub context_bias: Option<Vec<String>>,
+    ///Whether to identify the speakers and label each segment with its `speaker_id`. Requires `timestamp_granularities` set to `["segment"]`. Not all models support it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub diarize: Option<bool>,
+    ///Audio file to transcribe. Provide exactly one of `file`, `file_url` or `file_id`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub file: Option<Option<MultipartFile>>,
-    ///ID of a file uploaded to /v1/files
+    ///ID of an audio file uploaded with the [Files API](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file). Provide exactly one of `file`, `file_url` or `file_id`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub file_id: Option<Option<String>>,
-    ///Url of a file to be transcribed
+    ///URL of the audio file to transcribe, which the server downloads. Provide exactly one of `file`, `file_url` or `file_id`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub file_url: Option<Option<url::Url>>,
-    ///Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+    ///Language of the audio, as a BCP 47 language tag such as `en`. Providing it can improve accuracy. Each model supports its own [languages](https://docs.mistral.ai/studio/audio/specs-and-limits/languages), and some accept only two-letter codes. Cannot be combined with `languages` or `return_language`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub language: Option<Option<String>>,
+    ///Distinct candidate languages of the audio, as BCP 47 language tags, when the audio is known to be in one of them. With `return_language`, the model returns the one it detects; otherwise the candidates guide the transcription. Cannot be combined with `language`. Not all models support it.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub languages: Option<Option<Vec<String>>>,
+    ///ID of the model to use. Realtime transcription models are not accepted: use the [realtime endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime) for them.
     pub model: String,
-    ///Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+    ///Whether to detect the language of the audio and return it in `language`, and in a `transcription.language` event when streaming. Cannot be combined with `language`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub return_language: Option<bool>,
+    ///Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as `speaker_id`. In a multipart request, send one field per speaker, such as `speaker_references[alice]`, or one field holding a JSON object. Requires `diarize`. Not all models support it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub speaker_references: Option<AudioTranscriptionRequestStreamSpeakerReferences>,
+    ///Whether to stream the transcription as server-sent events while the audio is transcribed. In the SDKs, call `transcriptions.stream` to stream.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stream: Option<bool>,
+    ///Sampling temperature, from 0 to 1.5. Lower values make the output more deterministic. Leave it unset to use the model's default.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub temperature: Option<Option<f64>>,
-    ///Granularities of timestamps to include in the response.
+    ///Timestamps to add to the response, as a list: `["segment"]` for timestamped segments of the transcript, or `["word"]` for one segment per word. Not all models support `word`. Realtime transcription has no timestamps.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timestamp_granularities: Option<Vec<TimestampGranularity>>,
 }
@@ -65920,6 +67594,8 @@ impl AudioTranscriptionRequestStream {
             file_id: None,
             file_url: None,
             language: None,
+            languages: None,
+            return_language: None,
             speaker_references: None,
             stream: None,
             temperature: None,
@@ -66030,6 +67706,30 @@ impl AudioTranscriptionRequestStreamBuilder {
         self.value.language = None;
         self
     }
+    #[doc = concat!(
+        "Set the optional nullable `", "languages", "` request field to a value."
+    )]
+    pub fn languages(mut self, languages: Vec<String>) -> Self {
+        self.value.languages = Some(Some(languages));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "languages", "` request field to JSON null."
+    )]
+    pub fn languages_null(mut self) -> Self {
+        self.value.languages = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "languages", "` request field.")]
+    pub fn languages_absent(mut self) -> Self {
+        self.value.languages = None;
+        self
+    }
+    #[doc = concat!("Set the optional `", "return_language", "` request field.")]
+    pub fn return_language(mut self, return_language: bool) -> Self {
+        self.value.return_language = Some(return_language);
+        self
+    }
     #[doc = concat!("Set the optional `", "speaker_references", "` request field.")]
     pub fn speaker_references(
         mut self,
@@ -66075,7 +67775,7 @@ impl AudioTranscriptionRequestStreamBuilder {
         self.value
     }
 }
-///Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+///Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as `speaker_id`. In a multipart request, send one field per speaker, such as `speaker_references[alice]`, or one field holding a JSON object. Requires `diarize`. Not all models support it.
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct AudioTranscriptionRequestStreamSpeakerReferences {
     /// Additional properties matching the spec's
@@ -66085,51 +67785,66 @@ pub struct AudioTranscriptionRequestStreamSpeakerReferences {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AudioTranscriptionRequest {
+    ///Words or phrases likely to appear in the audio, such as names or technical terms, to help the model transcribe them. In a multipart request, repeat the field for each item: a single field is split on commas. Some models accept only single words, without spaces or commas. Not all models support it. See [Bias context and vocabulary](https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub context_bias: Option<Vec<String>>,
+    ///Whether to identify the speakers and label each segment with its `speaker_id`. Requires `timestamp_granularities` set to `["segment"]`. Not all models support it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub diarize: Option<bool>,
+    ///Audio file to transcribe. Provide exactly one of `file`, `file_url` or `file_id`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub file: Option<Option<MultipartFile>>,
-    ///ID of a file uploaded to /v1/files
+    ///ID of an audio file uploaded with the [Files API](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file). Provide exactly one of `file`, `file_url` or `file_id`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub file_id: Option<Option<String>>,
-    ///Url of a file to be transcribed
+    ///URL of the audio file to transcribe, which the server downloads. Provide exactly one of `file`, `file_url` or `file_id`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub file_url: Option<Option<url::Url>>,
-    ///Language of the audio, e.g. 'en'. Providing the language can boost accuracy.
+    ///Language of the audio, as a BCP 47 language tag such as `en`. Providing it can improve accuracy. Each model supports its own [languages](https://docs.mistral.ai/studio/audio/specs-and-limits/languages), and some accept only two-letter codes. Cannot be combined with `languages` or `return_language`.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub language: Option<Option<String>>,
-    ///ID of the model to be used.
+    ///Distinct candidate languages of the audio, as BCP 47 language tags, when the audio is known to be in one of them. With `return_language`, the model returns the one it detects; otherwise the candidates guide the transcription. Cannot be combined with `language`. Not all models support it.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub languages: Option<Option<Vec<String>>>,
+    ///ID of the model to use. Realtime transcription models are not accepted: use the [realtime endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime) for them.
     pub model: String,
-    ///Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+    ///Whether to detect the language of the audio and return it in `language`, and in a `transcription.language` event when streaming. Cannot be combined with `language`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub return_language: Option<bool>,
+    ///Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as `speaker_id`. In a multipart request, send one field per speaker, such as `speaker_references[alice]`, or one field holding a JSON object. Requires `diarize`. Not all models support it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub speaker_references: Option<AudioTranscriptionRequestSpeakerReferences>,
+    ///Whether to stream the transcription as server-sent events while the audio is transcribed. In the SDKs, call `transcriptions.stream` to stream.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub stream: Option<bool>,
+    ///Sampling temperature, from 0 to 1.5. Lower values make the output more deterministic. Leave it unset to use the model's default.
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub temperature: Option<Option<f64>>,
-    ///Granularities of timestamps to include in the response.
+    ///Timestamps to add to the response, as a list: `["segment"]` for timestamped segments of the transcript, or `["word"]` for one segment per word. Not all models support `word`. Realtime transcription has no timestamps.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timestamp_granularities: Option<Vec<TimestampGranularity>>,
 }
@@ -66144,6 +67859,8 @@ impl AudioTranscriptionRequest {
             file_id: None,
             file_url: None,
             language: None,
+            languages: None,
+            return_language: None,
             speaker_references: None,
             stream: None,
             temperature: None,
@@ -66254,6 +67971,30 @@ impl AudioTranscriptionRequestBuilder {
         self.value.language = None;
         self
     }
+    #[doc = concat!(
+        "Set the optional nullable `", "languages", "` request field to a value."
+    )]
+    pub fn languages(mut self, languages: Vec<String>) -> Self {
+        self.value.languages = Some(Some(languages));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable `", "languages", "` request field to JSON null."
+    )]
+    pub fn languages_null(mut self) -> Self {
+        self.value.languages = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable `", "languages", "` request field.")]
+    pub fn languages_absent(mut self) -> Self {
+        self.value.languages = None;
+        self
+    }
+    #[doc = concat!("Set the optional `", "return_language", "` request field.")]
+    pub fn return_language(mut self, return_language: bool) -> Self {
+        self.value.return_language = Some(return_language);
+        self
+    }
     #[doc = concat!("Set the optional `", "speaker_references", "` request field.")]
     pub fn speaker_references(
         mut self,
@@ -66347,7 +68088,7 @@ impl AsRef<str> for TimestampGranularity {
         self.as_str()
     }
 }
-///Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+///Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as `speaker_id`. In a multipart request, send one field per speaker, such as `speaker_references[alice]`, or one field holding a JSON object. Requires `diarize`. Not all models support it.
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct AudioTranscriptionRequestSpeakerReferences {
     /// Additional properties matching the spec's
@@ -70945,13 +72686,6 @@ impl<'de> serde::Deserialize<'de> for VoiceAgentDocumentLibraryToolFillerInline 
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct VoiceAgentCustomConnector {
-    ///Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead.
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
-    pub authorization: Option<Option<VoiceAgentCustomConnectorAuthorizationInline>>,
     pub connector_id: String,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -70959,6 +72693,13 @@ pub struct VoiceAgentCustomConnector {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub filler: Option<Option<VoiceAgentCustomConnectorFillerInline>>,
+    ///Maximum time in milliseconds the agent waits for each tool call on this connector. Applies to all tools of the connector. Defaults to 30000 when unset. Between 5000 and 60000.
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        default,
+        deserialize_with = "tri_state_serde::deserialize"
+    )]
+    pub timeout_ms: Option<Option<i64>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -71185,213 +72926,6 @@ impl<'de> serde::Deserialize<'de> for VoiceAgentCustomConnectorFillerInline {
                     structural_match = Some((
                         Self::GeneratedToolFiller(payload),
                         stringify!(GeneratedToolFiller),
-                    ));
-                }
-                structural_match
-                    .map(|(payload, _)| payload)
-                    .ok_or_else(|| serde::de::Error::custom(
-                        concat!(
-                            "missing string discriminator `", "type",
-                            "` and no tagless branch matched",
-                        ),
-                    ))
-            }
-        }
-    }
-}
-#[derive(Debug, Clone)]
-pub enum VoiceAgentCustomConnectorAuthorizationInline {
-    OAuth2TokenAuth(OAuth2TokenAuth),
-    APIKeyAuth(APIKeyAuth),
-    /// An unrecognized discriminator tag and its complete JSON payload.
-    Unknown(serde_json::Value),
-}
-impl From<OAuth2TokenAuth> for VoiceAgentCustomConnectorAuthorizationInline {
-    fn from(value: OAuth2TokenAuth) -> Self {
-        Self::OAuth2TokenAuth(value)
-    }
-}
-impl From<APIKeyAuth> for VoiceAgentCustomConnectorAuthorizationInline {
-    fn from(value: APIKeyAuth) -> Self {
-        Self::APIKeyAuth(value)
-    }
-}
-impl serde::Serialize for VoiceAgentCustomConnectorAuthorizationInline {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        match self {
-            Self::OAuth2TokenAuth(payload) => {
-                let mut value = serde_json::to_value(payload)
-                    .map_err(serde::ser::Error::custom)?;
-                let object = value
-                    .as_object_mut()
-                    .ok_or_else(|| {
-                        serde::ser::Error::custom(
-                            concat!(
-                                "discriminated union variant `",
-                                stringify!(OAuth2TokenAuth),
-                                "` did not serialize as an object",
-                            ),
-                        )
-                    })?;
-                match object.get("type") {
-                    Some(
-                        serde_json::Value::String(tag),
-                    ) if matches!(tag.as_str(), "oauth2-token") => {}
-                    Some(serde_json::Value::String(tag)) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                format!(
-                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
-                                    "type", stringify!(OAuth2TokenAuth),
-                                ),
-                            ),
-                        );
-                    }
-                    Some(_) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                concat!(
-                                    "discriminator `", "type",
-                                    "` did not serialize as a string",
-                                ),
-                            ),
-                        );
-                    }
-                    None => {
-                        object
-                            .insert(
-                                "type".to_string(),
-                                serde_json::Value::String("oauth2-token".to_string()),
-                            );
-                    }
-                }
-                value.serialize(serializer)
-            }
-            Self::APIKeyAuth(payload) => {
-                let mut value = serde_json::to_value(payload)
-                    .map_err(serde::ser::Error::custom)?;
-                let object = value
-                    .as_object_mut()
-                    .ok_or_else(|| {
-                        serde::ser::Error::custom(
-                            concat!(
-                                "discriminated union variant `", stringify!(APIKeyAuth),
-                                "` did not serialize as an object",
-                            ),
-                        )
-                    })?;
-                match object.get("type") {
-                    Some(
-                        serde_json::Value::String(tag),
-                    ) if matches!(tag.as_str(), "api-key") => {}
-                    Some(serde_json::Value::String(tag)) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                format!(
-                                    "discriminator `{}` value `{tag}` is not valid for variant `{}`",
-                                    "type", stringify!(APIKeyAuth),
-                                ),
-                            ),
-                        );
-                    }
-                    Some(_) => {
-                        return Err(
-                            serde::ser::Error::custom(
-                                concat!(
-                                    "discriminator `", "type",
-                                    "` did not serialize as a string",
-                                ),
-                            ),
-                        );
-                    }
-                    None => {
-                        object
-                            .insert(
-                                "type".to_string(),
-                                serde_json::Value::String("api-key".to_string()),
-                            );
-                    }
-                }
-                value.serialize(serializer)
-            }
-            Self::Unknown(value) => value.serialize(serializer),
-        }
-    }
-}
-impl<'de> serde::Deserialize<'de> for VoiceAgentCustomConnectorAuthorizationInline {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        let value = serde_json::Value::deserialize(deserializer)?;
-        let discriminator = match value.get("type") {
-            Some(serde_json::Value::String(discriminator)) => {
-                Some(discriminator.as_str())
-            }
-            Some(_) => {
-                return Err(
-                    serde::de::Error::custom(
-                        concat!("non-string discriminator `", "type", "`",),
-                    ),
-                );
-            }
-            None => None,
-        };
-        match discriminator {
-            Some(discriminator) => {
-                match discriminator {
-                    "oauth2-token" => {
-                        serde_json::from_value::<OAuth2TokenAuth>(value)
-                            .map(Self::OAuth2TokenAuth)
-                            .map_err(serde::de::Error::custom)
-                    }
-                    "api-key" => {
-                        serde_json::from_value::<APIKeyAuth>(value)
-                            .map(Self::APIKeyAuth)
-                            .map_err(serde::de::Error::custom)
-                    }
-                    _ => Ok(Self::Unknown(value)),
-                }
-            }
-            None => {
-                let mut structural_match: Option<(Self, &'static str)> = None;
-                if let Ok(payload) = serde_json::from_value::<
-                    OAuth2TokenAuth,
-                >(value.clone()) {
-                    if let Some((_, first_name)) = &structural_match {
-                        return Err(
-                            serde::de::Error::custom(
-                                format!(
-                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
-                                    "type", first_name, stringify!(OAuth2TokenAuth),
-                                ),
-                            ),
-                        );
-                    }
-                    structural_match = Some((
-                        Self::OAuth2TokenAuth(payload),
-                        stringify!(OAuth2TokenAuth),
-                    ));
-                }
-                if let Ok(payload) = serde_json::from_value::<
-                    APIKeyAuth,
-                >(value.clone()) {
-                    if let Some((_, first_name)) = &structural_match {
-                        return Err(
-                            serde::de::Error::custom(
-                                format!(
-                                    "missing discriminator `{}` structurally matched both `{}` and `{}`",
-                                    "type", first_name, stringify!(APIKeyAuth),
-                                ),
-                            ),
-                        );
-                    }
-                    structural_match = Some((
-                        Self::APIKeyAuth(payload),
-                        stringify!(APIKeyAuth),
                     ));
                 }
                 structural_match
@@ -77709,18 +79243,6 @@ pub struct AmazonConnectContact {
         default,
         deserialize_with = "tri_state_serde::deserialize"
     )]
-    pub called_number: Option<Option<String>>,
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
-    pub caller_number: Option<Option<String>>,
-    #[serde(
-        skip_serializing_if = "Option::is_none",
-        default,
-        deserialize_with = "tri_state_serde::deserialize"
-    )]
     pub channel: Option<Option<String>>,
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -80860,7 +82382,6 @@ impl<'de> serde::Deserialize<'de> for ContentChunk {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ThinkChunk {
-    ///Whether the thinking chunk is closed or not. Currently only used for prefixing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub closed: Option<bool>,
     ///Signature to replay some reasoning blocks across turns.
@@ -85930,8 +87451,9 @@ pub struct AdminUserGroupsOut {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AdminUserGroupOut {
-    ///Optional description of the user group.
-    pub description: Option<String>,
+    ///Description of the user group; `""` when it has none.
+    ///Constraint: maxLength=255
+    pub description: String,
     ///Whether the group is managed by an external system.
     #[serde(
         skip_serializing_if = "Option::is_none",
@@ -86886,52 +88408,57 @@ impl AsRef<str> for AdminUpdateGroupWorkspaceAssignmentInAddRoleNamesItem {
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AdminSeatBudgetsOut {
-    ///What the API budget pays at most for each seat in its month, the same for every seat, in the budget currency. Null when the plan gives no month per seat on the API budget, or doesn't enforce it yet.
+    ///What the API budget pays at most for each member in their month, the same for every member, in the budget currency. Null when the plan gives no month per member on the API budget, or doesn't enforce it yet.
     pub api_amount: Option<f64>,
     ///ISO 4217 currency code of the amounts.
     pub currency: String,
+    ///Whether API and Vibe usage draw one budget in this billing period. When true, each seat's month is on that one budget, which `api` and `vibe` (and `api_amount` and `vibe_amount`) both report: show it once, and don't add the two.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub merged: Option<bool>,
     ///The page returned.
     pub page: i64,
-    ///The most seats on a page.
+    ///The most members on a page.
     pub page_size: i64,
-    ///What seats removed since used of their months this period, in no row: the rows and this add up to the organization's seat use (a seat two users hold counts in each of their rows). Before Dashboard sends the organization's seats, also what seats no one holds used, as those aren't rows then. Null when no month per seat applies.
+    ///What users who no longer hold a seat used of their months this period, in no row: the rows and this add up to the members' use. Null when no month per member applies.
     pub removed_seats_used: Option<SeatsUseJSON>,
-    ///When every seat's month resets: the end of the organization's billing period.
+    ///When every member's month resets: the end of the organization's billing period.
     pub resets_at: jiff::Timestamp,
-    ///This page of the organization's seats, $0 used included: held ones with their holder (a seat two users hold has a row for each), empty ones with a null `user_id` and what they used before their holder left; largest use first, in the budget currency on both budgets.
+    ///This page of the organization's members who hold a seat, each with their own month, $0 used included (a seat two users hold has a row for each); largest use first, in the budget currency on both budgets.
     pub seats: Vec<SeatBudgetJSON>,
-    ///How many seats there are to list, the `user_id` filter applied.
+    ///How many members there are to list, the `user_id` filter applied.
     pub total: i64,
-    ///How many of the organization's seats are empty: the rows with a null `user_id`, all pages and no filter. Before Dashboard sends the organization's seats, the seats less the held ones, with no row of their own. Null when no month per seat applies.
+    ///How many of the organization's seats no one holds, which have no row: all pages and no filter. Before Dashboard sends the organization's seats, the seats less the held ones. Null when no month per member applies.
     pub unassigned_seats: Option<i64>,
-    ///What the Vibe budget pays at most for each seat in its month, as `api_amount` for the API budget.
+    ///What the Vibe budget pays at most for each member in their month, as `api_amount` for the API budget.
     pub vibe_amount: Option<f64>,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct SeatsUseJSON {
-    ///On the API budget, in the budget currency. Null when the plan gives no month per seat on it.
+    ///On the API budget, in the budget currency. Null when the plan gives no month per member on it.
     pub api: Option<f64>,
     ///On the Vibe budget, as `api`.
     pub vibe: Option<f64>,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct SeatBudgetJSON {
-    ///The seat's month on the budget, the organization's billing period: `name` is `seat_month`, `counts_for` is `seat`. It counts the usage of whoever holds the seat. Null when the plan gives no month per seat on this budget.
-    pub api: Option<BudgetWindow>,
-    ///The seat.
+    ///The member's month on the budget, the organization's billing period: `name` is `member_month`, `counts_for` is `member`. It counts their own usage while they hold a seat, whichever seat: a member given a seat another used starts from what they used this period. Null when the plan gives no month per member on this budget.
+    pub api: Option<BudgetWindowJSON>,
+    ///The seat the member holds now.
     pub seat_uuid: String,
-    ///The user who holds the seat now. Null for an empty seat.
-    pub user_id: Option<String>,
-    ///The seat's month on the budget, the organization's billing period: `name` is `seat_month`, `counts_for` is `seat`. It counts the usage of whoever holds the seat. Null when the plan gives no month per seat on this budget.
-    pub vibe: Option<BudgetWindow>,
+    ///The member, a user who holds a seat.
+    pub user_id: String,
+    ///The member's month on the budget, the organization's billing period: `name` is `member_month`, `counts_for` is `member`. It counts their own usage while they hold a seat, whichever seat: a member given a seat another used starts from what they used this period. Null when the plan gives no month per member on this budget.
+    pub vibe: Option<BudgetWindowJSON>,
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
-pub struct BudgetWindow {
+pub struct BudgetWindowJSON {
     ///What the budget pays at most in the window, in the budget currency.
     pub amount: Option<f64>,
-    ///Whose usage the window counts: `customer` (the organization), `seat` (one seat, on a plan with seats: the seat the user asking holds, or the seat listed) or `user` (the user asking, alone).
+    ///Whose usage the window counts: `customer` (the organization), `member` (one member's own usage while they hold a seat, on a plan with seats: the user asking, or the member listed) or `user` (the user asking, alone).
     pub counts_for: String,
-    ///The window: `month` for the budget's billing period (a member's seat month included, there), `seat_month` for a seat's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
+    ///Whether the plan includes an amount in the window: more than 0, shown or not. False when it includes none: on the organization's month, no budget, not 0% used; on a member's or user's own window, a cap of 0, used up from the start.
+    pub included: bool,
+    ///The window: `month` for the budget's billing period (a member's own month included, there), `member_month` for a member's own month in the list of the organization's seats, or a window inside the month, such as `week` or `5h`. A name this list doesn't show today may come later.
     pub name: String,
     ///When the window resets. Null for a user's window that starts with their next request.
     pub resets_at: Option<jiff::Timestamp>,
@@ -88450,7 +89977,32 @@ pub struct AdminLimitErrorOut {
 }
 /**What the Admin API's `error_code` says went wrong, so a script can rely on it when the message changes.
 
-Billing's own range on `/v1/admin`, apart from Dashboard's `ErrorCode`. Never reuse or renumber one.*/
+Billing's own range on `/v1/admin`, apart from Dashboard's `ErrorCode`. Never reuse or renumber one.
+
+- `40001` `INVALID_SUBJECT`: The subject's id (`target.id` or `subject_id`) doesn't fit: an id that isn't one, a
+  subject the scope doesn't take.
+- `40002` `INVALID_GROUP_KIND`: A user group's limit needs a `group_kind`, and no other limit takes one.
+- `40003` `INVALID_EXEMPTION`: Only a user, an API key or a group's allowance for each member can be exempt, on all
+  usage with period none; an exemption can't be given an amount.
+- `40004` `INVALID_PRODUCT`: The default every API key gets is on API usage only.
+- `40005` `INVALID_AMOUNT`: The amount is negative, over the maximum, or not a whole amount.
+- `40006` `INVALID_WINDOW`: `period_count` out of its range, or a window on a fixed amount.
+- `40007` `INVALID_ANCHOR`: `anchor_at` is missing with the `start` anchor, given with another anchor, or outside
+  the years it takes.
+- `40008` `INVALID_EMAIL`: Only a user's limit, or a group's allowance for each member, can email the user.
+- `40009` `NOTHING_TO_CHANGE`: The update changes nothing: give an amount, `email_user` or `email_admins`.
+- `40010` `NOT_COUNTED_PER_SUBJECT`: Per-subject usage is read only for a default, or for a group's allowance for
+  each member that isn't an exemption.
+- `40011` `UNSUPPORTED_CURRENCY`: The organization's currency isn't one spending limits support.
+- `40012` `INVALID_ID`: A limit or customer id that isn't a UUID.
+- `40013` `INVALID_LOCK`: Mistral can lock neither a workspace's limit nor a group's allowance for each member:
+  admins pick a group's members, and a workspace's limits are read unlocked.
+- `40020` `LIMIT_EXISTS`: The subject already has a limit, or an exemption, on that product and window: `limit_id`
+  names it.
+- `40021` `EXEMPTION_CONFLICT`: A subject has an exemption and limits can't be added, or the other way round.
+- `40030` `LIMIT_NOT_FOUND`: No such limit or exemption in the organization.
+- `40031` `SUBJECT_NOT_FOUND`: The workspace, user, user group or API key isn't the organization's.
+- `40040` `LIMIT_LOCKED`: Mistral set the limit (locked): the organization's admins can't change or delete it.*/
 pub type LimitErrorCode = i64;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AdminExemptionsOut {
@@ -88961,158 +90513,40 @@ pub struct LimitTarget {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub id: Option<Option<String>>,
-    pub r#type: TargetType,
+    pub r#type: LimitTargetType,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
-pub enum TargetType {
+pub enum LimitTargetType {
     #[default]
-    User,
-    UserGroup,
     Organization,
-    EnterpriseAccount,
     Workspace,
+    UserGroup,
+    User,
     ApiKey,
-    AdminApiKey,
-    ApiKeyPolicy,
-    ServiceAccount,
-    Agent,
-    Skill,
-    Plugin,
-    Prompt,
-    KnowledgeBase,
-    CustomVoice,
-    CapabilityRegistry,
-    Capability,
-    Dataset,
-    FineTuningJob,
-    BatchJob,
-    DataCaptureExtractJob,
-    LeChatConversation,
-    LeChatMemories,
-    LeChatFlashAnswers,
-    LeChatLocalisation,
-    LeChatData,
-    Invoice,
-    Wallet,
-    MonthlyLimit,
-    WorkspaceMonthlyLimit,
-    SpendingLimit,
-    SharedBudget,
-    AutoRecharge,
-    PaymentMethod,
-    Subscription,
-    BillingInfo,
-    Library,
-    LibraryDocument,
-    Integration,
-    ConnectorsGateway,
-    ConnectorsDebugger,
-    FeaturePermission,
-    SecretStoreEntry,
-    CrawlerConfig,
-    WebSearchFilter,
-    WebFilters,
-    SharedResource,
-    RateLimitRule,
-    App,
-    Deployment,
-    Domain,
-    PersistentVolume,
-    Secret,
-    Service,
-    TrustedIssuer,
-    Workflow,
-    Schedule,
-    ObservabilityDestination,
-    WebhookEndpoint,
-    Organization2,
-    Workspace2,
-    UserGroup2,
-    User2,
-    ApiKey2,
     EveryUser,
     EveryApiKey,
     /// Custom or unknown model identifier
     Custom(String),
 }
-impl<'de> serde::Deserialize<'de> for TargetType {
+impl<'de> serde::Deserialize<'de> for LimitTargetType {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
     {
         let value = String::deserialize(deserializer)?;
         match value.as_str() {
-            "USER" => Ok(TargetType::User),
-            "USER_GROUP" => Ok(TargetType::UserGroup),
-            "ORGANIZATION" => Ok(TargetType::Organization),
-            "ENTERPRISE_ACCOUNT" => Ok(TargetType::EnterpriseAccount),
-            "WORKSPACE" => Ok(TargetType::Workspace),
-            "API_KEY" => Ok(TargetType::ApiKey),
-            "ADMIN_API_KEY" => Ok(TargetType::AdminApiKey),
-            "API_KEY_POLICY" => Ok(TargetType::ApiKeyPolicy),
-            "SERVICE_ACCOUNT" => Ok(TargetType::ServiceAccount),
-            "AGENT" => Ok(TargetType::Agent),
-            "SKILL" => Ok(TargetType::Skill),
-            "PLUGIN" => Ok(TargetType::Plugin),
-            "PROMPT" => Ok(TargetType::Prompt),
-            "KNOWLEDGE_BASE" => Ok(TargetType::KnowledgeBase),
-            "CUSTOM_VOICE" => Ok(TargetType::CustomVoice),
-            "CAPABILITY_REGISTRY" => Ok(TargetType::CapabilityRegistry),
-            "CAPABILITY" => Ok(TargetType::Capability),
-            "DATASET" => Ok(TargetType::Dataset),
-            "FINE_TUNING_JOB" => Ok(TargetType::FineTuningJob),
-            "BATCH_JOB" => Ok(TargetType::BatchJob),
-            "DATA_CAPTURE_EXTRACT_JOB" => Ok(TargetType::DataCaptureExtractJob),
-            "LE_CHAT_CONVERSATION" => Ok(TargetType::LeChatConversation),
-            "LE_CHAT_MEMORIES" => Ok(TargetType::LeChatMemories),
-            "LE_CHAT_FLASH_ANSWERS" => Ok(TargetType::LeChatFlashAnswers),
-            "LE_CHAT_LOCALISATION" => Ok(TargetType::LeChatLocalisation),
-            "LE_CHAT_DATA" => Ok(TargetType::LeChatData),
-            "INVOICE" => Ok(TargetType::Invoice),
-            "WALLET" => Ok(TargetType::Wallet),
-            "MONTHLY_LIMIT" => Ok(TargetType::MonthlyLimit),
-            "WORKSPACE_MONTHLY_LIMIT" => Ok(TargetType::WorkspaceMonthlyLimit),
-            "SPENDING_LIMIT" => Ok(TargetType::SpendingLimit),
-            "SHARED_BUDGET" => Ok(TargetType::SharedBudget),
-            "AUTO_RECHARGE" => Ok(TargetType::AutoRecharge),
-            "PAYMENT_METHOD" => Ok(TargetType::PaymentMethod),
-            "SUBSCRIPTION" => Ok(TargetType::Subscription),
-            "BILLING_INFO" => Ok(TargetType::BillingInfo),
-            "LIBRARY" => Ok(TargetType::Library),
-            "LIBRARY_DOCUMENT" => Ok(TargetType::LibraryDocument),
-            "INTEGRATION" => Ok(TargetType::Integration),
-            "CONNECTORS_GATEWAY" => Ok(TargetType::ConnectorsGateway),
-            "CONNECTORS_DEBUGGER" => Ok(TargetType::ConnectorsDebugger),
-            "FEATURE_PERMISSION" => Ok(TargetType::FeaturePermission),
-            "SECRET_STORE_ENTRY" => Ok(TargetType::SecretStoreEntry),
-            "CRAWLER_CONFIG" => Ok(TargetType::CrawlerConfig),
-            "WEB_SEARCH_FILTER" => Ok(TargetType::WebSearchFilter),
-            "WEB_FILTERS" => Ok(TargetType::WebFilters),
-            "SHARED_RESOURCE" => Ok(TargetType::SharedResource),
-            "RATE_LIMIT_RULE" => Ok(TargetType::RateLimitRule),
-            "APP" => Ok(TargetType::App),
-            "DEPLOYMENT" => Ok(TargetType::Deployment),
-            "DOMAIN" => Ok(TargetType::Domain),
-            "PERSISTENT_VOLUME" => Ok(TargetType::PersistentVolume),
-            "SECRET" => Ok(TargetType::Secret),
-            "SERVICE" => Ok(TargetType::Service),
-            "TRUSTED_ISSUER" => Ok(TargetType::TrustedIssuer),
-            "WORKFLOW" => Ok(TargetType::Workflow),
-            "SCHEDULE" => Ok(TargetType::Schedule),
-            "OBSERVABILITY_DESTINATION" => Ok(TargetType::ObservabilityDestination),
-            "WEBHOOK_ENDPOINT" => Ok(TargetType::WebhookEndpoint),
-            "organization" => Ok(TargetType::Organization2),
-            "workspace" => Ok(TargetType::Workspace2),
-            "user_group" => Ok(TargetType::UserGroup2),
-            "user" => Ok(TargetType::User2),
-            "api_key" => Ok(TargetType::ApiKey2),
-            "every_user" => Ok(TargetType::EveryUser),
-            "every_api_key" => Ok(TargetType::EveryApiKey),
-            _ => Ok(TargetType::Custom(value)),
+            "organization" => Ok(LimitTargetType::Organization),
+            "workspace" => Ok(LimitTargetType::Workspace),
+            "user_group" => Ok(LimitTargetType::UserGroup),
+            "user" => Ok(LimitTargetType::User),
+            "api_key" => Ok(LimitTargetType::ApiKey),
+            "every_user" => Ok(LimitTargetType::EveryUser),
+            "every_api_key" => Ok(LimitTargetType::EveryApiKey),
+            _ => Ok(LimitTargetType::Custom(value)),
         }
     }
 }
-impl serde::Serialize for TargetType {
+impl serde::Serialize for LimitTargetType {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -89120,85 +90554,26 @@ impl serde::Serialize for TargetType {
         serializer.serialize_str(self.as_str())
     }
 }
-impl TargetType {
+impl LimitTargetType {
     pub fn as_str(&self) -> &str {
         match self {
-            TargetType::User => "USER",
-            TargetType::UserGroup => "USER_GROUP",
-            TargetType::Organization => "ORGANIZATION",
-            TargetType::EnterpriseAccount => "ENTERPRISE_ACCOUNT",
-            TargetType::Workspace => "WORKSPACE",
-            TargetType::ApiKey => "API_KEY",
-            TargetType::AdminApiKey => "ADMIN_API_KEY",
-            TargetType::ApiKeyPolicy => "API_KEY_POLICY",
-            TargetType::ServiceAccount => "SERVICE_ACCOUNT",
-            TargetType::Agent => "AGENT",
-            TargetType::Skill => "SKILL",
-            TargetType::Plugin => "PLUGIN",
-            TargetType::Prompt => "PROMPT",
-            TargetType::KnowledgeBase => "KNOWLEDGE_BASE",
-            TargetType::CustomVoice => "CUSTOM_VOICE",
-            TargetType::CapabilityRegistry => "CAPABILITY_REGISTRY",
-            TargetType::Capability => "CAPABILITY",
-            TargetType::Dataset => "DATASET",
-            TargetType::FineTuningJob => "FINE_TUNING_JOB",
-            TargetType::BatchJob => "BATCH_JOB",
-            TargetType::DataCaptureExtractJob => "DATA_CAPTURE_EXTRACT_JOB",
-            TargetType::LeChatConversation => "LE_CHAT_CONVERSATION",
-            TargetType::LeChatMemories => "LE_CHAT_MEMORIES",
-            TargetType::LeChatFlashAnswers => "LE_CHAT_FLASH_ANSWERS",
-            TargetType::LeChatLocalisation => "LE_CHAT_LOCALISATION",
-            TargetType::LeChatData => "LE_CHAT_DATA",
-            TargetType::Invoice => "INVOICE",
-            TargetType::Wallet => "WALLET",
-            TargetType::MonthlyLimit => "MONTHLY_LIMIT",
-            TargetType::WorkspaceMonthlyLimit => "WORKSPACE_MONTHLY_LIMIT",
-            TargetType::SpendingLimit => "SPENDING_LIMIT",
-            TargetType::SharedBudget => "SHARED_BUDGET",
-            TargetType::AutoRecharge => "AUTO_RECHARGE",
-            TargetType::PaymentMethod => "PAYMENT_METHOD",
-            TargetType::Subscription => "SUBSCRIPTION",
-            TargetType::BillingInfo => "BILLING_INFO",
-            TargetType::Library => "LIBRARY",
-            TargetType::LibraryDocument => "LIBRARY_DOCUMENT",
-            TargetType::Integration => "INTEGRATION",
-            TargetType::ConnectorsGateway => "CONNECTORS_GATEWAY",
-            TargetType::ConnectorsDebugger => "CONNECTORS_DEBUGGER",
-            TargetType::FeaturePermission => "FEATURE_PERMISSION",
-            TargetType::SecretStoreEntry => "SECRET_STORE_ENTRY",
-            TargetType::CrawlerConfig => "CRAWLER_CONFIG",
-            TargetType::WebSearchFilter => "WEB_SEARCH_FILTER",
-            TargetType::WebFilters => "WEB_FILTERS",
-            TargetType::SharedResource => "SHARED_RESOURCE",
-            TargetType::RateLimitRule => "RATE_LIMIT_RULE",
-            TargetType::App => "APP",
-            TargetType::Deployment => "DEPLOYMENT",
-            TargetType::Domain => "DOMAIN",
-            TargetType::PersistentVolume => "PERSISTENT_VOLUME",
-            TargetType::Secret => "SECRET",
-            TargetType::Service => "SERVICE",
-            TargetType::TrustedIssuer => "TRUSTED_ISSUER",
-            TargetType::Workflow => "WORKFLOW",
-            TargetType::Schedule => "SCHEDULE",
-            TargetType::ObservabilityDestination => "OBSERVABILITY_DESTINATION",
-            TargetType::WebhookEndpoint => "WEBHOOK_ENDPOINT",
-            TargetType::Organization2 => "organization",
-            TargetType::Workspace2 => "workspace",
-            TargetType::UserGroup2 => "user_group",
-            TargetType::User2 => "user",
-            TargetType::ApiKey2 => "api_key",
-            TargetType::EveryUser => "every_user",
-            TargetType::EveryApiKey => "every_api_key",
-            TargetType::Custom(s) => s.as_str(),
+            LimitTargetType::Organization => "organization",
+            LimitTargetType::Workspace => "workspace",
+            LimitTargetType::UserGroup => "user_group",
+            LimitTargetType::User => "user",
+            LimitTargetType::ApiKey => "api_key",
+            LimitTargetType::EveryUser => "every_user",
+            LimitTargetType::EveryApiKey => "every_api_key",
+            LimitTargetType::Custom(s) => s.as_str(),
         }
     }
 }
-impl ::std::fmt::Display for TargetType {
+impl ::std::fmt::Display for LimitTargetType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str> for TargetType {
+impl AsRef<str> for LimitTargetType {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
@@ -89500,6 +90875,7 @@ pub enum ActorType {
     ApiKey,
     AdminApiKey,
     ServiceAccount,
+    App,
     Other,
     /// Custom or unknown model identifier
     Custom(String),
@@ -89515,6 +90891,7 @@ impl<'de> serde::Deserialize<'de> for ActorType {
             "API_KEY" => Ok(ActorType::ApiKey),
             "ADMIN_API_KEY" => Ok(ActorType::AdminApiKey),
             "SERVICE_ACCOUNT" => Ok(ActorType::ServiceAccount),
+            "APP" => Ok(ActorType::App),
             "OTHER" => Ok(ActorType::Other),
             _ => Ok(ActorType::Custom(value)),
         }
@@ -89535,6 +90912,7 @@ impl ActorType {
             ActorType::ApiKey => "API_KEY",
             ActorType::AdminApiKey => "ADMIN_API_KEY",
             ActorType::ServiceAccount => "SERVICE_ACCOUNT",
+            ActorType::App => "APP",
             ActorType::Other => "OTHER",
             ActorType::Custom(s) => s.as_str(),
         }
@@ -90679,7 +92057,7 @@ pub struct CreateServiceAccountRequest {
         deserialize_with = "tri_state_serde::deserialize"
     )]
     pub description: Option<Option<String>>,
-    ///Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
+    ///Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` and `app-` prefixes are reserved for agent and app service accounts, so new service accounts of another kind cannot use them.
     ///Constraint: minLength=1, maxLength=255
     pub name: String,
     ///Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
